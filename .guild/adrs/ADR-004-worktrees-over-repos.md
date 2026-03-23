@@ -3,7 +3,7 @@
 **Status**: ACTIVE
 **Date**: 2026-03-23
 **Author**: Knight1
-**Reference**: Arnaud Pouppeville, "Solving AI Sprawl" (March 2026)
+**Reference**: Internal reference
 
 ## Decision
 
@@ -18,7 +18,7 @@ git worktree add ../wt-feature-name feature/feature-name
 - Single contributor graph — all activity shows under one org
 - Unified CI — one /done gate for all PRs
 - Shared .guild/ constitution and ADRs across all worktrees
-- Prevents AI Sprawl (Arnaud's term): 20 members generating PRs need consistent review process
+- Prevents AI Sprawl: 20 members generating PRs need consistent review process
 - GitHub's algorithm surfaces active orgs; consolidated activity > scattered repos
 
 ## Consequences

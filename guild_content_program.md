@@ -551,9 +551,9 @@ RETRO DATE: [date]
 
 ---
 
-## PIPELINE INTEGRATION (Arnaud Model Applied to Guild)
+## PIPELINE INTEGRATION
 
-Based on Arnaud Pouppeville's "Solving AI Sprawl" 5-phase pipeline, adapted for a 20-person guild producing both code and content.
+Based on a 5-phase SDLC pipeline, adapted for a 20-person guild producing both code and content.
 
 ### Guild Constitution (.guild/constitution.md)
 
