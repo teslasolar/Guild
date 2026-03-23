@@ -1,6 +1,6 @@
 # Guild Pipeline
 
-The discipline layer for the AI Craftsman Guild. Based on a 5-phase SDLC pipeline, adapted for a 20-person guild producing both code and content.
+The discipline layer for the AI Craftspeople Guild. Based on a 5-phase SDLC pipeline, adapted for a 20-person guild producing both code and content.
 
 ## What This Is
 
