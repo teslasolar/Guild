@@ -1,11 +1,12 @@
 # Guild Pipeline
 
 The discipline layer for the AI Craftsman Guild. Based on a 5-phase SDLC pipeline, adapted for a 20-person guild producing both code and content.
-The discipline layer for the AI Craftsman Guild. Based on a 5-phase SDLC pipeline, adapted for a 20-person guild producing both code and content.
 
 ## What This Is
 
 A set of machine-readable rituals, architectural decision records (ADRs), CI gates, and PR templates that enforce craft discipline across all guild repos. Copy the `.guild/` directory and `.github/` workflows into any guild repo to activate.
+
+This repo also contains the full build spec for **Guild Radar** — a trend-scraping engine that finds rising AI topics before they peak using Google Trends, Reddit, Hacker News, and arXiv. The Radar runs on GitHub Actions for $0/month and posts daily briefs to Discord. The content program, trend engine spec, and radar build spec are all designed to be forked and adapted for any similarly structured guild or content collective.
 
 ## Structure
 
@@ -50,8 +51,9 @@ A set of machine-readable rituals, architectural decision records (ADRs), CI gat
 ## Related Guild Repos
 
 - [aicraftspeopleguild.github.io](https://github.com/aicraftspeopleguild/aicraftspeopleguild.github.io) — Guild website + member profiles
-- [Guild Trend Engine (The Radar)](../guild_trend_engine.md) — Topic discovery engine
-- [Guild Content Program](../guild_content_program.md) — 16-week content calendar
+- [Guild Trend Engine (The Radar)](guild_trend_engine.md) — Topic discovery engine
+- [Guild Content Program](guild_content_program.md) — 16-week content calendar
+- [Guild Radar Build Spec](guild_radar_full_build.md) — Full Python scraper, ready to deploy
 
 ## Links
 
