@@ -1,6 +1,6 @@
 # Guild Pipeline
 
-The discipline layer for the AI Craftsman Guild. Based on Arnaud Pouppeville's ["Solving AI Sprawl"](https://dev.to/arnaud-pouppeville) 5-phase SDLC pipeline, adapted for a 20-person guild producing both code and content.
+The discipline layer for the AI Craftsman Guild. 
 
 ## What This Is
 
