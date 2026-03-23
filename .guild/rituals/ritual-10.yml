@@ -1,0 +1,42 @@
+id: "010"
+name: "Cost-Aware Retrieval"
+author: "knight3"
+type: "efficiency"
+trigger: "before-search"
+scope: ["all"]
+enforcement: "advisory"
+
+description: >
+  Before searching, pause and ask: do I already know this? Measured 440x
+  token cost difference between cheapest tier (~200 tokens for session recall)
+  and most expensive (~88,000 tokens for full codebase exploration).
+
+prompt_pattern: |
+  Before searching:
+  1. Do I already know this from our conversation?
+  2. Is it in a file I've already read?
+  3. Can I find it with a targeted lookup?
+  Only escalate to expensive operations after cheaper ones fail.
+  Each escalation needs a reason.
+
+tiers:
+  - level: 1
+    name: "Session recall"
+    cost: "~200 tokens"
+    action: "Check conversation context"
+  - level: 2
+    name: "Known file"
+    cost: "~2,000 tokens"
+    action: "Read a specific file already identified"
+  - level: 3
+    name: "Targeted search"
+    cost: "~5,000 tokens"
+    action: "Grep/glob for specific pattern"
+  - level: 4
+    name: "Broad exploration"
+    cost: "~88,000 tokens"
+    action: "Launch exploration agent"
+
+failure_modes:
+  - "Over-caching leads to stale context"
+  - "Must include escape hatch: if confidence drops, escalate despite cost"

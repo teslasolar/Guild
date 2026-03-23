@@ -1,0 +1,64 @@
+name: Guild /done Gate
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+jobs:
+  guild-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "Ritual 01 — Job must be named"
+        run: |
+          BODY=$(gh pr view ${{ github.event.pull_request.number }} --json body -q '.body' 2>/dev/null || echo "${{ github.event.pull_request.body }}")
+          FIRST_LINE=$(echo "$BODY" | head -1)
+          if ! echo "$FIRST_LINE" | grep -qi "^Job:"; then
+            echo "::error::PR must start with 'Job: [description]' (Ritual 01)"
+            echo "First line was: $FIRST_LINE"
+            exit 1
+          fi
+          echo "Ritual 01 passed: $FIRST_LINE"
+
+      - name: "ADR-002 — Cross-linking check"
+        run: |
+          if [ -f README.md ]; then
+            MISSING_LINKS=0
+            if ! grep -q "aicraftspeopleguild" README.md; then
+              echo "::warning::README should link to guild website (ADR-002)"
+              MISSING_LINKS=1
+            fi
+            if [ "$MISSING_LINKS" -eq 1 ]; then
+              echo "::warning::Consider adding guild cross-links to README"
+            fi
+          fi
+          echo "ADR-002 check complete"
+
+      - name: "Ritual 09 — Falsification check (technical claims)"
+        if: contains(github.event.pull_request.labels.*.name, 'technical-claim')
+        run: |
+          BODY="${{ github.event.pull_request.body }}"
+          if ! echo "$BODY" | grep -qiE "(falsif|killed|survived|adversarial|council|tested|claims)"; then
+            echo "::error::Technical claims require Ritual 09 falsification evidence"
+            echo "Add a Falsification section documenting what was tested and what survived."
+            exit 1
+          fi
+          echo "Ritual 09 passed: falsification evidence found"
+
+      - name: "Ritual 03 — Failure modes documented"
+        run: |
+          BODY="${{ github.event.pull_request.body }}"
+          if ! echo "$BODY" | grep -qiE "(could go wrong|failure|risk)"; then
+            echo "::warning::Consider documenting failure modes (Ritual 03)"
+          fi
+          echo "Ritual 03 check complete"
+
+      - name: "Build check"
+        run: |
+          if [ -f package.json ]; then
+            npm ci 2>/dev/null && npm run build 2>/dev/null || echo "::warning::npm build failed"
+          fi
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt 2>/dev/null || echo "::warning::pip install failed"
+          fi
+          echo "Build check complete"

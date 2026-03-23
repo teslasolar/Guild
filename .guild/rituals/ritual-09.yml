@@ -1,0 +1,48 @@
+id: "009"
+name: "Falsify Before You Ship"
+author: "knight3"
+type: "quality-gate"
+trigger: "before-publish"
+scope: ["technical-claims", "architectural-decisions", "public-docs"]
+enforcement: "blocking"
+
+description: >
+  Before publishing any technical claim, run it through adversarial review.
+  The goal is not to confirm your work is good -- it is to find out where
+  it is wrong. Applied to a convergence proof paper: 4 of 6 claims killed
+  outright, 2 weakened, zero survived intact.
+
+prompt_pattern: |
+  Before I publish this, try to kill it.
+  Assume the role of a hostile reviewer.
+  Find 3 ways this claim could be wrong.
+  Search for prior art that undermines novelty.
+  Steelman the null hypothesis.
+  Only what survives gets shipped.
+
+checks:
+  - name: "adversarial-review"
+    description: "Run claim through hostile reviewer prompt"
+    automated: true
+    minimum_models: 2
+
+  - name: "prior-art-check"
+    description: "Search for prior art that undermines novelty"
+    automated: true
+
+  - name: "kill-count-documented"
+    description: "Document which claims were killed and why"
+    automated: false
+    human_required: true
+
+pr_check:
+  automated: true
+  rule: "PRs labeled 'technical-claim' must contain falsification evidence"
+  label_trigger: "technical-claim"
+  body_regex: "(falsif|killed|survived|adversarial|council)"
+  failure_response: "block-merge"
+
+failure_modes:
+  - "Running the ritual performatively but ignoring results"
+  - "Models are sycophantic unless given explicit adversarial framing"
+  - "Over-application — not every Slack message needs a falsification council"

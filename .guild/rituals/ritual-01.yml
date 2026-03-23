@@ -1,0 +1,20 @@
+id: "001"
+name: "Name The Job"
+author: "founder1"
+type: "scope-control"
+trigger: "start-of-task"
+scope: ["all"]
+enforcement: "blocking"
+
+description: >
+  Start by telling the model exactly what role it is playing and what job
+  it is doing right now. Not "help me with this." Name the task boundary clearly.
+
+prompt_pattern: >
+  You are helping me as a [role]. The job is: [one concrete job]. Do only that job.
+
+pr_check:
+  automated: true
+  rule: "PR description first line must match pattern 'Job: ...'"
+  regex: "^Job: .+"
+  failure_response: "block-merge"
