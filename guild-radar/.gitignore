@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+output/briefs/*.md
+output/briefs/*.json
+!output/briefs/.gitkeep
