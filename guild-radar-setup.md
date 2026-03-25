@@ -45,8 +45,8 @@ REDDIT_CLIENT_ID="your_reddit_client_id"
 REDDIT_CLIENT_SECRET="your_reddit_client_secret"
 REDDIT_USER_AGENT="GuildRadar/1.0"
 
-# OpenAI API for content generation
-OPENAI_API_KEY="your_openai_api_key"
+# WebLLM API for content generation (no API key needed - runs locally)
+# WebLLM uses browser-based models for privacy and cost efficiency
 
 # Discord Webhook (create in Discord server settings)
 DISCORD_WEBHOOK_URL="your_discord_webhook_url"
@@ -68,7 +68,6 @@ In your GitHub repository:
    - `GOOGLE_TRENDS_API_KEY`
    - `REDDIT_CLIENT_ID`
    - `REDDIT_CLIENT_SECRET`
-   - `OPENAI_API_KEY`
    - `DISCORD_WEBHOOK_URL`
    - `LINKEDIN_ACCESS_TOKEN`
    - `TWITTER_API_KEY`
@@ -138,10 +137,7 @@ python radar_dashboard.py
 5. Add to GitHub secrets
 
 ### OpenAI API Setup
-1. Go to https://platform.openai.com/api-keys
-2. Create new API key
-3. Add to GitHub secrets
-4. Used for mystical content generation
+No longer needed! Using WebLLM for privacy and cost efficiency.
 
 ### Discord Webhook Setup
 1. In Discord server → Server Settings → Integrations → Webhooks
@@ -187,7 +183,7 @@ python radar_dashboard.py
 
 ### Common Issues
 1. **Reddit API Rate Limits**: Add delays between requests
-2. **OpenAI API Limits**: Check quota and usage
+2. **WebLLM Model Loading**: Initial download may take time
 3. **GitHub Actions Timeouts**: Increase timeout in workflow
 4. **Missing Dependencies**: Verify requirements.txt installation
 

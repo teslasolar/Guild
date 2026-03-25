@@ -77,8 +77,8 @@ def generate_content():
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
         
-        # Initialize pipeline (you'll need to set your OpenAI API key)
-        pipeline = MysticalContentPipeline("your-openai-api-key-here")
+        # Initialize pipeline (using WebLLM)
+        pipeline = MysticalContentPipeline("Phi-3-mini-4k-instruct")
         processed = loop.run_until_complete(pipeline.process_trend_batch(trends[:5]))  # Top 5 trends
         
         # Generate newspaper

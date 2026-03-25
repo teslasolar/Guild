@@ -1,7 +1,7 @@
 # Holographic Effects Generator for Guild Radar
 # Combines mystical GIFs with holographic overlays on trend images
 
-import openai
+import webllm
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 from datetime import datetime
@@ -9,8 +9,9 @@ import json
 import os
 
 class HolographicEffectGenerator:
-    def __init__(self, api_key):
-        self.client = openai.OpenAI(api_key=api_key)
+    def __init__(self, model_name="Phi-3-mini-4k-instruct"):
+        self.client = webllm
+        self.model_name = model_name
         self.magical_colors = [
             (139, 69, 19),    # Hogwarts brown
             (25, 25, 112),    # Deep blue
@@ -264,7 +265,7 @@ class HolographicEffectGenerator:
 
 if __name__ == "__main__":
     # Example usage
-    generator = HolographicEffectGenerator("your-openai-api-key")
+    generator = HolographicEffectGenerator("Phi-3-mini-4k-instruct")
     
     sample_trend = {
         'title': '✨ AI Crystal Ball Technology ✨',

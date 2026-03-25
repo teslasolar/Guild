@@ -1,16 +1,17 @@
 # Mystical Content Pipeline for Guild Radar
 # Combines holographic effects with auto-generated content for multi-platform distribution
 
-import openai
+import webllm
 import json
 from datetime import datetime
 import asyncio
 from holographic_effects import HolographicEffectGenerator
 
 class MysticalContentPipeline:
-    def __init__(self, openai_api_key):
-        self.client = openai.OpenAI(api_key=openai_api_key)
-        self.holographic_generator = HolographicEffectGenerator(openai_api_key)
+    def __init__(self, model_name="Phi-3-mini-4k-instruct"):
+        self.client = webllm
+        self.model_name = model_name
+        self.holographic_generator = HolographicEffectGenerator(model_name)
         
     async def process_trend_batch(self, trends_data):
         """Process a batch of trends with holographic effects and content generation"""
@@ -77,7 +78,7 @@ class MysticalContentPipeline:
         
         try:
             response = await self.client.chat.completions.create(
-                model="gpt-4",
+                model=self.model_name,
                 messages=[{"role": "user", "content": prompt}],
                 max_tokens=1500,
                 temperature=0.8
@@ -400,7 +401,7 @@ class MysticalContentPipeline:
 
 if __name__ == "__main__":
     # Example usage
-    pipeline = MysticalContentPipeline("your-openai-api-key")
+    pipeline = MysticalContentPipeline("Phi-3-mini-4k-instruct")
     
     sample_trends = [
         {
