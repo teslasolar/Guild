@@ -57,5 +57,5 @@ This repo also contains the full build spec for **Guild Radar** — a trend-scra
 
 ## Links
 
-- [AI Craftsman Guild Website](https://aicraftspeopleguild.github.io)
-- [YouTube Channel](#) — Coming soon
+- [AI Craftspeople Guild Website](https://aicraftspeopleguild.github.io)
+- [YouTube Channel](https://www.youtube.com/@AlexBunardzic) — Guild content and discussions
