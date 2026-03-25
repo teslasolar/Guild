@@ -6,7 +6,25 @@ The discipline layer for the AI Craftspeople Guild. Based on a 5-phase SDLC pipe
 
 A set of machine-readable rituals, architectural decision records (ADRs), CI gates, and PR templates that enforce craft discipline across all guild repos. Copy the `.guild/` directory and `.github/` workflows into any guild repo to activate.
 
-This repo also contains the full build spec for **Guild Radar** — a trend-scraping engine that finds rising AI topics before they peak using Google Trends, Reddit, Hacker News, and arXiv. The Radar runs on GitHub Actions for $0/month and posts daily briefs to Discord. The content program, trend engine spec, and radar build spec are all designed to be forked and adapted for any similarly structured guild or content collective.
+This repo also contains the full build spec for **Guild Radar** — a mystical trend-scraping engine with Hogwarts aesthetic that finds rising AI topics before they peak using Google Trends, Reddit, Hacker News, and arXiv. The Radar runs on GitHub Actions for $0/month and posts daily briefs with holographic effects to Discord, LinkedIn, Twitter, and Substack. The content program, trend engine spec, and radar build spec are all designed to be forked and adapted for any similarly structured guild or content collective.
+
+### 🔮 Guild Radar Features
+- **Multi-Platform Scanning**: 7 platforms with mystical pattern detection
+- **Holographic Effects**: Crystal ball backgrounds and animated GIFs
+- **Hogwarts Newspaper Style**: "The Daily Prophet" aesthetic
+- **Automated Distribution**: Platform-specific mystical content
+- **Real-time Dashboard**: Interactive mystical interface
+
+### Quick Start
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Run mystical dashboard
+python radar_dashboard.py
+
+# Visit http://localhost:5000 for crystal ball interface
+```
 
 ## Structure
 

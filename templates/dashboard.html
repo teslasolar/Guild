@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🔮 Guild Radar Dashboard ✨</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2c1810 100%);
+            font-family: 'Garamond', 'Times New Roman', serif;
+            color: #f4e4c1;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #8b4513 0%, #2c1810 100%);
+            color: #f4e4c1;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+            border: 2px solid #8b4513;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: magical-glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes magical-glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 10px rgba(255,215,0,0.3); }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 20px rgba(255,215,0,0.6); }
+        }
+        
+        .controls {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .magical-button {
+            background: linear-gradient(135deg, #8b4513 0%, #2c1810 100%);
+            color: #f4e4c1;
+            border: 2px solid #8b4513;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-family: 'Garamond', serif;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+        
+        .magical-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(255,215,0,0.3);
+            background: linear-gradient(135deg, #a0522d 0%, #3d2414 100%);
+        }
+        
+        .status-panel {
+            background: rgba(139, 69, 19, 0.2);
+            border: 2px solid #8b4513;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .status-item {
+            display: inline-block;
+            margin: 10px 20px;
+            padding: 10px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 5px;
+        }
+        
+        .newspaper-preview {
+            background: #f9f6e2;
+            border: 2px solid #8b4513;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            border-radius: 10px;
+            color: #2c1810;
+        }
+        
+        .newspaper-preview h2 {
+            color: #8b4513;
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 10px;
+        }
+        
+        .scan-results {
+            background: rgba(139, 69, 19, 0.1);
+            border: 2px solid #8b4513;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .trend-item {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #8b4513;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .trend-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 0 15px rgba(255,215,0,0.2);
+        }
+        
+        .trend-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 5px;
+        }
+        
+        .trend-metrics {
+            font-size: 14px;
+            color: #f4e4c1;
+            margin: 5px 0;
+        }
+        
+        .magical-signature {
+            font-style: italic;
+            color: #87ceeb;
+            margin: 5px 0;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            font-size: 18px;
+            color: #ffd700;
+        }
+        
+        .magical-seal {
+            text-align: center;
+            font-size: 48px;
+            margin: 20px 0;
+            animation: rotate 10s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .error {
+            background: rgba(139, 0, 0, 0.3);
+            border: 2px solid #8b0000;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            color: #ff6b6b;
+        }
+        
+        .success {
+            background: rgba(0, 100, 0, 0.3);
+            border: 2px solid #006400;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            color: #90ee90;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>🔮 Guild Radar Dashboard ✨</h1>
+            <p>Mystical AI Trend Detection System</p>
+            <p>Current Time: {{ current_time }}</p>
+        </div>
+        
+        <div class="status-panel">
+            <div class="status-item">
+                <strong>🔮 System Status:</strong> <span id="system-status">Loading...</span>
+            </div>
+            <div class="status-item">
+                <strong>🔮 Last Scan:</strong> <span id="last-scan">Never</span>
+            </div>
+            <div class="status-item">
+                <strong>✨ Trends Found:</strong> <span id="trends-count">0</span>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="magical-button" onclick="scanTrends()">🔮 Scan Trends</button>
+            <button class="magical-button" onclick="generateContent()">📰 Generate Content</button>
+            <button class="magical-button" onclick="refreshStatus()">🔄 Refresh Status</button>
+        </div>
+        
+        <div id="message-area"></div>
+        
+        <div class="magical-seal">
+            {{ magical_seal }}
+        </div>
+        
+        <div class="scan-results">
+            <h2>🌟 Latest Scan Results</h2>
+            <div id="trends-container">
+                {% for trend in scan_data.trends %}
+                <div class="trend-item">
+                    <div class="trend-title">{{ trend.title }}</div>
+                    <div class="trend-metrics">
+                        📊 Volume: {{ trend.volume | default(0) }} | 
+                        📈 Growth: {{ trend.growth_rate | default(0) }}%
+                    </div>
+                    <div class="magical-signature">
+                        🔮 {{ trend.magical_signature | default('🔮 Unknown energies detected') }}
+                    </div>
+                    <div class="trend-metrics">
+                        🚀 {{ trend.prediction | default('🔮 Monitoring...') }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="newspaper-preview">
+            <h2>📰 Today's Prophet Report</h2>
+            <div id="newspaper-content">
+                {{ newspaper_content | safe }}
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        async function scanTrends() {
+            showMessage('🔮 Scanning mystical AI patterns...', 'loading');
+            
+            try {
+                const response = await fetch('/api/scan');
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage(`✨ Found ${data.trends_found} mystical trends!`, 'success');
+                    setTimeout(() => location.reload(), 2000);
+                } else {
+                    showMessage(`❌ Scan failed: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showMessage(`❌ Scan error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function generateContent() {
+            showMessage('📰 Generating mystical newspaper...', 'loading');
+            
+            try {
+                const response = await fetch('/api/generate-content');
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage(`✨ Generated content for ${data.content_generated} trends!`, 'success');
+                    setTimeout(() => location.reload(), 2000);
+                } else {
+                    showMessage(`❌ Content generation failed: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showMessage(`❌ Content error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function refreshStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                
+                document.getElementById('system-status').textContent = data.status;
+                document.getElementById('last-scan').textContent = new Date(data.last_scan).toLocaleString();
+                
+                // Update trends count
+                const trendsContainer = document.getElementById('trends-container');
+                const trendItems = trendsContainer.querySelectorAll('.trend-item');
+                document.getElementById('trends-count').textContent = trendItems.length;
+                
+            } catch (error) {
+                console.error('Status refresh failed:', error);
+            }
+        }
+        
+        function showMessage(message, type) {
+            const messageArea = document.getElementById('message-area');
+            messageArea.innerHTML = `<div class="${type}">${message}</div>`;
+            
+            // Auto-hide loading messages
+            if (type === 'loading') {
+                setTimeout(() => {
+                    messageArea.innerHTML = '';
+                }, 5000);
+            }
+        }
+        
+        // Initialize status on page load
+        document.addEventListener('DOMContentLoaded', refreshStatus);
+    </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+# Hacker News Mystical Scanner for Guild Radar
+import aiohttp
+import asyncio
+from datetime import datetime
+import json
+
+class HackerNewsMysticalScanner:
+    def __init__(self):
+        self.base_url = "https://hacker-news.firebaseio.com/v0"
+        
+        # AI-related keywords for filtering
+        self.ai_keywords = [
+            'artificial intelligence', 'machine learning', 'neural network',
+            'deep learning', 'LLM', 'GPT', 'transformer', 'prompt',
+            'AI', 'AGI', 'robot', 'automation', 'algorithm', 'data science',
+            'openai', 'chatgpt', 'claude', 'gemini', 'python', 'tensorflow',
+            'pytorch', 'scikit-learn', 'nlp', 'computer vision'
+        ]
+    
+    async def scan_ai_stories(self):
+        """Scan Hacker News for AI-related stories with mystical analysis"""
+        print("🔮 Scanning Hacker News for mystical AI patterns...")
+        
+        try:
+            async with aiohttp.ClientSession() as session:
+                # Get top story IDs
+                top_stories_url = f"{self.base_url}/topstories.json"
+                async with session.get(top_stories_url) as response:
+                    story_ids = await response.json()
+                
+                # Get details for top 50 stories
+                stories = []
+                for story_id in story_ids[:50]:
+                    story = await self._get_story_details(session, story_id)
+                    if story and self._contains_ai_keywords(story.get('title', '')):
+                        mystical_story = self._add_mystical_analysis(story)
+                        stories.append(mystical_story)
+                
+                print(f"🌟 Found {len(stories)} mystical stories on Hacker News")
+                return stories
+                
+        except Exception as e:
+            print(f"❌ Hacker News scan failed: {e}")
+            return []
+    
+    async def _get_story_details(self, session, story_id):
+        """Get detailed information about a story"""
+        story_url = f"{self.base_url}/item/{story_id}.json"
+        try:
+            async with session.get(story_url) as response:
+                return await response.json()
+        except Exception:
+            return None
+    
+    def _contains_ai_keywords(self, text):
+        """Check if text contains AI-related keywords"""
+        text_lower = text.lower()
+        return any(keyword in text_lower for keyword in self.ai_keywords)
+    
+    def _add_mystical_analysis(self, story):
+        """Add mystical analysis to Hacker News story"""
+        score = story.get('score', 0)
+        comments = story.get('descendants', 0)
+        
+        # Generate mystical signature based on engagement
+        if score > 500 and comments > 100:
+            magical_signature = "🔮 Crystal ball shows massive convergence"
+        elif score > 200 and comments > 50:
+            magical_signature = "⚡ Lightning bolt of community attention"
+        elif score > 100 and comments > 20:
+            magical_signature = "🌟 Star pattern of emerging interest"
+        else:
+            magical_signature = "📜 Ancient wisdom being rediscovered"
+        
+        # Calculate mystical trajectory
+        trajectory = self._calculate_trajectory(score, comments)
+        
+        return {
+            'title': f"✨ {story.get('title', 'Unknown')} ✨",
+            'url': story.get('url', f"https://news.ycombinator.com/item?id={story.get('id')}"),
+            'score': score,
+            'comments': comments,
+            'magical_signature': magical_signature,
+            'trajectory': trajectory,
+            'platform': 'Hacker News',
+            'timestamp': datetime.now().isoformat(),
+            'author': story.get('by', 'anonymous'),
+            'time_posted': story.get('time', 0)
+        }
+    
+    def _calculate_trajectory(self, score, comments):
+        """Calculate mystical trajectory based on HN metrics"""
+        engagement_score = score + (comments * 2)  # Comments weighted more heavily
+        
+        if engagement_score > 1000:
+            return "🚀 Ascending to stratosphere - IMMEDIATE ATTENTION"
+        elif engagement_score > 500:
+            return "📈 Rising rapidly - DISCUSSION NEEDED"
+        elif engagement_score > 200:
+            return "🌟 Awakening pattern - MONITOR CLOSELY"
+        elif engagement_score > 50:
+            return "🔮 Magical energies gathering - EARLY STAGE"
+        else:
+            return "📜 Dormant magical energy - PATIENT OBSERVATION"
+    
+    async def save_results(self, stories, filename='hackernews_trends.json'):
+        """Save Hacker News scan results with mystical formatting"""
+        output = {
+            'scan_time': datetime.now().isoformat(),
+            'source_count': len(stories),
+            'platform': 'Hacker News',
+            'stories': stories
+        }
+        
+        with open(filename, 'w') as f:
+            json.dump(output, f, indent=2)
+        
+        print(f"📰 Saved Hacker News mystical scan results to {filename}")
+
+if __name__ == "__main__":
+    scanner = HackerNewsMysticalScanner()
+    
+    async def main():
+        stories = await scanner.scan_ai_stories()
+        await scanner.save_results(stories)
+        print("🔮 Hacker News mystical scan complete!")
+    
+    asyncio.run(main())
