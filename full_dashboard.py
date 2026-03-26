@@ -57,15 +57,15 @@ def dashboard():
         except Exception as e:
             return f"Error running radar: {e}"
     
-    # Take top 30 topics total
-    top_topics = cached_topics[:30]
-    
-    # Group topics by source
+    # Take top 20 topics total
+    top_topics = cached_topics[:20]
+
+    # Group topics by source for stats display
     topics_by_source = defaultdict(list)
     for topic in top_topics:
         source = topic.get('source', 'unknown')
         topics_by_source[source].append(topic)
-    
+
     # Generate HTML with Hogwarts newspaper styling
     html = f"""
     <!DOCTYPE html>
@@ -178,6 +178,23 @@ def dashboard():
                 transform: translateY(-2px);
             }}
             
+            .holo-container {{
+                position: relative;
+                width: 200px;
+                height: 150px;
+                margin: 10px auto;
+                overflow: hidden;
+                border-radius: 8px;
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            }}
+            
+            .holo-gif {{
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 8px;
+            }}
+            
             .topic-rank {{
                 display: inline-block;
                 background: #8b4513;
@@ -272,6 +289,116 @@ def dashboard():
                 border-top: 3px dashed #8b4513;
                 padding-top: 20px;
             }}
+            
+            .holo-frame {{
+                position: relative;
+                display: inline-block;
+                width: 80px;
+                height: 60px;
+                margin-left: 10px;
+                margin-bottom: 5px;
+                overflow: hidden;
+                border: 1px solid rgba(214,175,55,.5);
+                border-radius: 6px;
+                box-shadow: 0 0 15px rgba(117, 150, 255, .6),
+                            inset 0 0 40px rgba(255, 255, 255, .1);
+                background: linear-gradient(145deg, rgba(16, 11, 30, .5), rgba(28, 19, 50, .6));
+                vertical-align: middle;
+                animation: holo-pulse 3s ease-in-out infinite, holo-float 6s ease-in-out infinite;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }}
+            
+            .holo-frame:hover {{
+                transform: scale(1.1);
+                box-shadow: 0 0 25px rgba(99, 214, 255, .9),
+                            inset 0 0 60px rgba(255, 255, 255, .2);
+            }}
+            
+            .holo-img {{
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                mix-blend-mode: screen;
+                animation: shimmer 4s ease-in-out infinite, holo-rotate 20s linear infinite;
+                border-radius: 4px;
+                filter: contrast(1.2) brightness(1.1);
+            }}
+            
+            @keyframes holo-pulse {{
+                0%, 100% {{ box-shadow: 0 0 15px rgba(117, 150, 255, .6), inset 0 0 40px rgba(255, 255, 255, .1); }}
+                50% {{ box-shadow: 0 0 25px rgba(99, 214, 255, .8), inset 0 0 60px rgba(255, 255, 255, .2); }}
+            }}
+            
+            @keyframes holo-float {{
+                0%, 100% {{ transform: translateY(0px); }}
+                50% {{ transform: translateY(-3px); }}
+            }}
+            
+            @keyframes shimmer {{
+                0%, 100% {{ filter: drop-shadow(0 0 0 #aaf) contrast(1.2) brightness(1.1); opacity: 0.96; }}
+                50% {{ filter: drop-shadow(0 0 14px #80d4ff) contrast(1.4) brightness(1.2); opacity: 1; }}
+            }}
+            
+            @keyframes holo-rotate {{
+                from {{ transform: rotate(0deg); }}
+                to {{ transform: rotate(360deg); }}
+            }}
+            
+            .holo-overlay {{
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                background: radial-gradient(circle at 20% 30%, rgba(99, 214, 255, .25), transparent 40%),
+                            radial-gradient(circle at 80% 20%, rgba(255, 192, 203, .2), transparent 35%),
+                            conic-gradient(from 0deg, transparent, rgba(255, 215, 0, .1), transparent);
+                animation: sprite-glow 6s linear infinite, overlay-spin 15s linear infinite;
+                border-radius: 4px;
+            }}
+            
+            @keyframes sprite-glow {{
+                from {{ opacity: .35; transform: translate(0,0) scale(1); }}
+                to   {{ opacity: .15; transform: translate(10px,-5px) scale(1.1); }}
+            }}
+            
+            @keyframes overlay-spin {{
+                from {{ transform: rotate(0deg); }}
+                to {{ transform: rotate(360deg); }}
+            }}
+            
+            .holo-frame {{
+                position: relative;
+                overflow: hidden;
+                border: 1px solid rgba(214,175,55,.5);
+                border-radius: 10px;
+                box-shadow: 0 0 30px rgba(117, 150, 255, .8),
+                          inset 0 0 80px rgba(255, 255, 255, .15);
+                background: linear-gradient(145deg, rgba(16, 11, 30, .5), rgba(28, 19, 50, .6));
+            }}
+            .holo-img {{
+                width: 100%;
+                height: auto;
+                display: block;
+                mix-blend-mode: screen;
+                animation: shimmer 4s ease-in-out infinite;
+            }}
+            @keyframes shimmer {{
+                0%, 100% {{ filter: drop-shadow(0 0 0 #aaf); opacity: 0.96; }}
+                50% {{ filter: drop-shadow(0 0 28px #80d4ff); opacity: 1; }}
+            }}
+            .holo-overlay {{
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                background: radial-gradient(circle at 20% 30%, rgba(99, 214, 255, .25), transparent 40%),
+                          radial-gradient(circle at 80% 20%, rgba(255, 192, 203, .2), transparent 35%);
+                animation: sprite-glow 6s linear infinite;
+            }}
+            @keyframes sprite-glow {{
+                from {{ opacity: .35; transform: translate(0,0); }}
+                to   {{ opacity: .15; transform: translate(20px,-20px); }}
+            }}
         </style>
     </head>
     <body>
@@ -303,8 +430,8 @@ def dashboard():
             <div class="content">
     """
     
-    # Display top 30 topics in global rank order
-    html += '<div class="source-section"><div class="source-header">🔮 Top 30 Rising Topics - All Sources Mixed</div><div class="topics-grid">'
+    # Display top 20 topics in global rank order
+    html += '<div class="source-section"><div class="source-header">🔮 Top 20 Rising Topics - Cross-Source Rankings</div><div class="topics-grid">'
     
     for global_rank, topic in enumerate(top_topics, 1):
         score_comps = calculate_score_components(topic)
@@ -326,6 +453,16 @@ def dashboard():
             <div class="topic-title">
                 <span class="topic-rank">{global_rank}</span>
                 {topic.get('title', 'Unknown')}
+                """
+        
+        # Add holographic GIF inline with title if available
+        if topic.get('holo_gif'):
+            html += f'''<div class="holo-frame">
+                    <img src="{topic['holo_gif']}" alt="Holographic overlay" class="holo-img" />
+                    <div class="holo-overlay"></div>
+                </div>'''
+        
+        html += f"""
             </div>
             <div class="topic-meta">
                 {emoji} {source_label} | 💫 {topic.get('type', 'general').title()}

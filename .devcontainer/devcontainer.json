@@ -1,0 +1,10 @@
+{
+    "name": "Guild Radar",
+    "forwardPorts": [5000],
+    "portsAttributes": {
+        "5000": {
+            "label": "Flask Dashboard",
+            "onAutoForward": "notify"
+        }
+    }
+}

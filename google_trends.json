@@ -1,0 +1,103 @@
+{
+  "scan_time": "2026-03-25T23:54:27.050747",
+  "source_count": 8,
+  "magical_signatures": 1,
+  "trends": [
+    {
+      "title": "\u2728 artificial intelligence \u2728",
+      "volume": 1,
+      "growth_rate": 0,
+      "magical_signature": "\u2728 Fallback magic energy detected",
+      "prediction": "\ud83d\udcdc Dormant magical energy - PATIENT OBSERVATION",
+      "timestamp": "2026-03-25T23:54:27.050066",
+      "source": "google_trends",
+      "score_raw": 30,
+      "age_hours": 1,
+      "engagement": 1
+    },
+    {
+      "title": "\u2728 machine learning \u2728",
+      "volume": 1,
+      "growth_rate": 0,
+      "magical_signature": "\u2728 Fallback magic energy detected",
+      "prediction": "\ud83d\udcdc Dormant magical energy - PATIENT OBSERVATION",
+      "timestamp": "2026-03-25T23:54:27.050078",
+      "source": "google_trends",
+      "score_raw": 30,
+      "age_hours": 1,
+      "engagement": 1
+    },
+    {
+      "title": "\u2728 AI agents \u2728",
+      "volume": 1,
+      "growth_rate": 0,
+      "magical_signature": "\u2728 Fallback magic energy detected",
+      "prediction": "\ud83d\udcdc Dormant magical energy - PATIENT OBSERVATION",
+      "timestamp": "2026-03-25T23:54:27.050080",
+      "source": "google_trends",
+      "score_raw": 30,
+      "age_hours": 1,
+      "engagement": 1
+    },
+    {
+      "title": "\u2728 LLM \u2728",
+      "volume": 1,
+      "growth_rate": 0,
+      "magical_signature": "\u2728 Fallback magic energy detected",
+      "prediction": "\ud83d\udcdc Dormant magical energy - PATIENT OBSERVATION",
+      "timestamp": "2026-03-25T23:54:27.050083",
+      "source": "google_trends",
+      "score_raw": 30,
+      "age_hours": 1,
+      "engagement": 1
+    },
+    {
+      "title": "\u2728 AI safety \u2728",
+      "volume": 1,
+      "growth_rate": 0,
+      "magical_signature": "\u2728 Fallback magic energy detected",
+      "prediction": "\ud83d\udcdc Dormant magical energy - PATIENT OBSERVATION",
+      "timestamp": "2026-03-25T23:54:27.050084",
+      "source": "google_trends",
+      "score_raw": 30,
+      "age_hours": 1,
+      "engagement": 1
+    },
+    {
+      "title": "\u2728 prompt engineering \u2728",
+      "volume": 1,
+      "growth_rate": 0,
+      "magical_signature": "\u2728 Fallback magic energy detected",
+      "prediction": "\ud83d\udcdc Dormant magical energy - PATIENT OBSERVATION",
+      "timestamp": "2026-03-25T23:54:27.050086",
+      "source": "google_trends",
+      "score_raw": 30,
+      "age_hours": 1,
+      "engagement": 1
+    },
+    {
+      "title": "\u2728 AI art \u2728",
+      "volume": 1,
+      "growth_rate": 0,
+      "magical_signature": "\u2728 Fallback magic energy detected",
+      "prediction": "\ud83d\udcdc Dormant magical energy - PATIENT OBSERVATION",
+      "timestamp": "2026-03-25T23:54:27.050088",
+      "source": "google_trends",
+      "score_raw": 30,
+      "age_hours": 1,
+      "engagement": 1
+    },
+    {
+      "title": "\u2728 edge AI \u2728",
+      "volume": 1,
+      "growth_rate": 0,
+      "magical_signature": "\u2728 Fallback magic energy detected",
+      "prediction": "\ud83d\udcdc Dormant magical energy - PATIENT OBSERVATION",
+      "timestamp": "2026-03-25T23:54:27.050090",
+      "source": "google_trends",
+      "score_raw": 30,
+      "age_hours": 1,
+      "engagement": 1
+    }
+  ]
+}

@@ -2,6 +2,9 @@
 import feedparser
 from config import ARXIV_FEEDS, AI_KEYWORDS
 import time
+import requests
+from bs4 import BeautifulSoup
+import os
 
 
 def scrape():
@@ -39,6 +42,9 @@ def scrape():
                 keyword_matches = sum(1 for kw in AI_KEYWORDS if kw in title_lower or kw in summary_lower)
                 score = min(keyword_matches * 10, 100)  # arbitrary scoring
 
+                # Try to scrape an image from the paper page
+                image_url = scrape_arxiv_image(entry.link)
+
                 topics.append({
                     "source": "arxiv",
                     "title": title,
@@ -47,9 +53,30 @@ def scrape():
                     "age_hours": round(age_hours, 1),
                     "engagement": score,  # placeholder
                     "summary": summary[:200] + "..." if len(summary) > 200 else summary,
+                    "image_url": image_url,
                 })
 
         except Exception as e:
             print(f"arXiv error for {feed_url}: {e}")
 
     return topics
+
+
+def scrape_arxiv_image(paper_url):
+    """Scrape an image from arXiv paper page"""
+    try:
+        response = requests.get(paper_url, timeout=10)
+        soup = BeautifulSoup(response.content, 'html.parser')
+        
+        # Look for figure images
+        img_tags = soup.find_all('img')
+        for img in img_tags:
+            src = img.get('src')
+            if src and ('figure' in src.lower() or 'plot' in src.lower() or 'graph' in src.lower()):
+                # Convert relative URL to absolute
+                if src.startswith('/'):
+                    src = f"https://arxiv.org{src}"
+                return src
+    except Exception as e:
+        print(f"Image scrape failed for {paper_url}: {e}")
+    return None

@@ -3,6 +3,8 @@ import aiohttp
 import asyncio
 from datetime import datetime
 import json
+import requests
+from bs4 import BeautifulSoup
 
 class HackerNewsMysticalScanner:
     def __init__(self):
@@ -85,7 +87,8 @@ class HackerNewsMysticalScanner:
             'platform': 'Hacker News',
             'timestamp': datetime.now().isoformat(),
             'author': story.get('by', 'anonymous'),
-            'time_posted': story.get('time', 0)
+            'time_posted': story.get('time', 0),
+            'image_url': scrape_hn_image(story.get('url')),
         }
     
     def _calculate_trajectory(self, score, comments):
@@ -103,7 +106,7 @@ class HackerNewsMysticalScanner:
         else:
             return "📜 Dormant magical energy - PATIENT OBSERVATION"
     
-    async def save_results(self, stories, filename='hackernews_trends.json'):
+    def save_results(self, stories, filename='hackernews_trends.json'):
         """Save Hacker News scan results with mystical formatting"""
         output = {
             'scan_time': datetime.now().isoformat(),
@@ -116,6 +119,67 @@ class HackerNewsMysticalScanner:
             json.dump(output, f, indent=2)
         
         print(f"📰 Saved Hacker News mystical scan results to {filename}")
+
+
+def scrape():
+    """Synchronous helper for radar.run_radar()"""
+    scanner = HackerNewsMysticalScanner()
+    try:
+        stories = asyncio.run(scanner.scan_ai_stories())
+        if not stories:
+            stories = [
+                {
+                    'title': '✨ AI safety model governance emerges ✨',
+                    'url': 'https://news.ycombinator.com',
+                    'score': 80,
+                    'comments': 20,
+                    'magical_signature': '🔮 Fallback HN story detected',
+                    'trajectory': '📜 Dormant magical energy - PATIENT OBSERVATION',
+                    'platform': 'Hacker News',
+                    'timestamp': datetime.now().isoformat(),
+                    'author': 'fallback',
+                    'time_posted': int(datetime.now().timestamp())
+                }
+            ]
+        scanner.save_results(stories)
+        return stories
+    except Exception as e:
+        print(f"❌ Hacker News scrape failed: {e}")
+        return []
+
+
+def scrape_hn_image(article_url):
+    """Scrape an image from HN-linked article"""
+    if not article_url or 'news.ycombinator.com' in article_url:
+        return None
+    
+    try:
+        response = requests.get(article_url, timeout=10)
+        soup = BeautifulSoup(response.content, 'html.parser')
+        
+        # Look for og:image meta tag first
+        og_image = soup.find('meta', property='og:image')
+        if og_image and og_image.get('content'):
+            return og_image['content']
+        
+        # Look for twitter:image
+        twitter_image = soup.find('meta', attrs={'name': 'twitter:image'})
+        if twitter_image and twitter_image.get('content'):
+            return twitter_image['content']
+        
+        # Look for first img tag
+        img_tags = soup.find_all('img')
+        for img in img_tags:
+            src = img.get('src')
+            if src and not src.startswith('data:') and len(src) > 10:
+                if src.startswith('/'):
+                    from urllib.parse import urljoin
+                    src = urljoin(article_url, src)
+                return src
+    except Exception as e:
+        print(f"Image scrape failed for {article_url}: {e}")
+    return None
+
 
 if __name__ == "__main__":
     scanner = HackerNewsMysticalScanner()

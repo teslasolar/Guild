@@ -1,16 +1,21 @@
-# Holographic Effects Generator for Guild Radar
-# Combines mystical GIFs with holographic overlays on trend images
-
-import webllm
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import os
+from PIL import Image, ImageDraw, ImageFilter
 import numpy as np
 from datetime import datetime
 import json
-import os
+import random
+
+# Optional webllm import
+try:
+    import webllm
+    WEBLLM_AVAILABLE = True
+except ImportError:
+    WEBLLM_AVAILABLE = False
+    print("⚠️ webllm not available, using fallback holographic effects")
 
 class HolographicEffectGenerator:
     def __init__(self, model_name="Phi-3-mini-4k-instruct"):
-        self.client = webllm
+        self.client = webllm if WEBLLM_AVAILABLE else None
         self.model_name = model_name
         self.magical_colors = [
             (139, 69, 19),    # Hogwarts brown
@@ -30,7 +35,7 @@ class HolographicEffectGenerator:
         else:
             base_image = self._create_crystal_ball_background()
         
-        # Apply holographic effects
+        # Apply holographic effects with topic-specific variations
         holographic_image = self._apply_holographic_effects(base_image, trend_data)
         
         # Add mystical symbols and text
@@ -55,27 +60,45 @@ class HolographicEffectGenerator:
         return img
     
     def _apply_holographic_effects(self, base_image, trend_data):
-        """Apply holographic shimmer and transparency effects"""
+        """Apply holographic shimmer and transparency effects with topic-specific variations"""
         
         # Create holographic shimmer layer
         shimmer = Image.new('RGBA', base_image.size, (0, 0, 0, 0))
         draw = ImageDraw.Draw(shimmer)
         
-        # Generate mystical patterns based on trend velocity
+        # Generate topic-specific seed for variation
+        title = trend_data.get('title', '')
+        source = trend_data.get('source', '')
+        score = trend_data.get('score', 0)
+        seed = hash(title + source + str(score)) % 1000
+        random.seed(seed)
+        
+        # Generate mystical patterns based on trend velocity and topic data
         velocity = trend_data.get('growth_rate', 0)
-        pattern_count = int(5 + velocity / 10)
+        pattern_count = int(5 + velocity / 10) + (seed % 5)  # Vary count
+        
+        # Choose a dominant color scheme based on topic
+        color_schemes = [
+            [(139, 69, 19), (25, 25, 112), (255, 215, 0)],  # Hogwarts
+            [(255, 0, 0), (0, 255, 0), (0, 0, 255)],        # Primary
+            [(255, 165, 0), (255, 20, 147), (0, 255, 255)], # Vibrant
+            [(128, 0, 128), (255, 255, 0), (0, 255, 0)],    # Electric
+        ]
+        color_scheme = color_schemes[seed % len(color_schemes)]
         
         for i in range(pattern_count):
-            # Create mystical symbols
-            x = np.random.randint(50, 462)
-            y = np.random.randint(50, 462)
-            size = np.random.randint(20, 80)
+            # Create mystical symbols with topic-based positioning
+            x = random.randint(50, 462)
+            y = random.randint(50, 462)
+            size = random.randint(20, 80) + (seed % 20)  # Vary size
             
-            # Holographic color with transparency
-            color = (*np.random.choice(self.magical_colors), 100)
+            # Holographic color with transparency, varied by topic
+            color_index = (seed + i) % len(color_scheme)
+            color = (*color_scheme[color_index], 100)
             
-            # Draw mystical shapes
-            shape_type = np.random.choice(['star', 'moon', 'crystal', 'lightning'])
+            # Draw mystical shapes, varied by topic
+            shape_types = ['star', 'moon', 'crystal', 'lightning']
+            shape_type = shape_types[(seed + i) % len(shape_types)]
             
             if shape_type == 'star':
                 self._draw_star(draw, x, y, size, color)
@@ -174,15 +197,19 @@ class HolographicEffectGenerator:
             # In production, use a font that supports emojis or draw shapes
             draw.text(pos, symbol[:1], fill=(255, 215, 0))
     
-    def create_animated_holographic_gif(self, trend_data, output_path):
+    def create_animated_holographic_gif(self, trend_data, output_path, base_image_path=None):
         """Create animated holographic GIF from trend data"""
         
         frames = []
         
         # Generate multiple frames with different effects
         for frame in range(12):  # 12 frames for smooth animation
-            # Create base image
-            base_image = self._create_crystal_ball_background()
+            # Create base image or load from path
+            if base_image_path and os.path.exists(base_image_path) and frame == 0:
+                base_image = Image.open(base_image_path)
+                base_image = base_image.resize((512, 512))
+            else:
+                base_image = self._create_crystal_ball_background()
             
             # Apply frame-specific effects
             holographic_image = self._apply_holographic_effects(base_image, trend_data)
@@ -220,7 +247,7 @@ class HolographicEffectGenerator:
         for i in range(5):
             alpha = 100 - i * 20
             size = 20 + i * 10
-            color = (*np.random.choice(self.magical_colors), alpha)
+            color = (*random.choice(self.magical_colors), alpha)
             draw.ellipse([shimmer_x - size, shimmer_y - size, shimmer_x + size, shimmer_y + size], fill=color)
         
         # Combine with base image
