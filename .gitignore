@@ -18,5 +18,5 @@ output/magical_gifs/
 !google_trends.json
 !hackernews_trends.json
 
-# Generated GIFs
-static/gifs/
+# Generated GIFs (tracked so dashboard works on Pages)
+# static/gifs/

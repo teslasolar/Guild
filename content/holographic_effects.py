@@ -44,18 +44,38 @@ class HolographicEffectGenerator:
         return final_image
     
     def _create_crystal_ball_background(self):
-        """Create mystical crystal ball background"""
-        img = Image.new('RGB', (512, 512), (20, 20, 40))
+        """Create mystical crystal ball background with vibrant colors"""
+        img = Image.new('RGB', (512, 512), (10, 5, 20))  # Darker base
         draw = ImageDraw.Draw(img)
         
-        # Create gradient circle for crystal ball
-        for i in range(256, 0, -2):
-            color = (
-                min(255, 20 + i // 4),
-                min(255, 20 + i // 4), 
-                min(255, 40 + i // 3)
-            )
-            draw.ellipse([256-i, 256-i, 256+i, 256+i], fill=color)
+        # Create multiple layered gradient circles with different colors
+        colors = [
+            (255, 100, 150),  # Pink
+            (100, 200, 255),  # Blue
+            (255, 200, 100),  # Gold
+            (150, 255, 150),  # Green
+            (255, 150, 255),  # Magenta
+        ]
+        
+        for layer, color in enumerate(colors):
+            radius = 200 - layer * 30
+            if radius > 0:
+                for i in range(radius, 0, -3):
+                    alpha = int(255 * (i / radius) * 0.7)  # More opacity
+                    blended_color = (
+                        min(255, int(color[0] * (i / radius) + 20)),
+                        min(255, int(color[1] * (i / radius) + 20)),
+                        min(255, int(color[2] * (i / radius) + 30))
+                    )
+                    draw.ellipse([256-i, 256-i, 256+i, 256+i], fill=blended_color)
+        
+        # Add some mystical sparkles
+        for _ in range(50):
+            x = random.randint(100, 412)
+            y = random.randint(100, 412)
+            size = random.randint(1, 3)
+            sparkle_color = random.choice(colors)
+            draw.ellipse([x-size, y-size, x+size, y+size], fill=sparkle_color)
         
         return img
     
@@ -75,29 +95,29 @@ class HolographicEffectGenerator:
         
         # Generate mystical patterns based on trend velocity and topic data
         velocity = trend_data.get('growth_rate', 0)
-        pattern_count = int(5 + velocity / 10) + (seed % 5)  # Vary count
+        pattern_count = int(15 + velocity / 5) + (seed % 10)  # More patterns
         
         # Choose a dominant color scheme based on topic
         color_schemes = [
-            [(139, 69, 19), (25, 25, 112), (255, 215, 0)],  # Hogwarts
-            [(255, 0, 0), (0, 255, 0), (0, 0, 255)],        # Primary
-            [(255, 165, 0), (255, 20, 147), (0, 255, 255)], # Vibrant
-            [(128, 0, 128), (255, 255, 0), (0, 255, 0)],    # Electric
+            [(255, 100, 150), (100, 200, 255), (255, 200, 100)],  # Bright
+            [(255, 150, 50), (50, 255, 150), (150, 50, 255)],     # Vibrant
+            [(255, 255, 100), (100, 255, 255), (255, 100, 255)], # Electric
+            [(255, 150, 255), (150, 255, 150), (150, 150, 255)], # Pastel
         ]
         color_scheme = color_schemes[seed % len(color_schemes)]
         
         for i in range(pattern_count):
             # Create mystical symbols with topic-based positioning
-            x = random.randint(50, 462)
-            y = random.randint(50, 462)
-            size = random.randint(20, 80) + (seed % 20)  # Vary size
+            x = random.randint(30, 482)
+            y = random.randint(30, 482)
+            size = random.randint(15, 60) + (seed % 30)  # Larger sizes
             
-            # Holographic color with transparency, varied by topic
+            # Holographic color with higher opacity
             color_index = (seed + i) % len(color_scheme)
-            color = (*color_scheme[color_index], 100)
+            color = (*color_scheme[color_index], 180)  # More opaque
             
             # Draw mystical shapes, varied by topic
-            shape_types = ['star', 'moon', 'crystal', 'lightning']
+            shape_types = ['star', 'moon', 'crystal', 'lightning', 'orb', 'rune']
             shape_type = shape_types[(seed + i) % len(shape_types)]
             
             if shape_type == 'star':
@@ -106,6 +126,10 @@ class HolographicEffectGenerator:
                 self._draw_moon(draw, x, y, size, color)
             elif shape_type == 'crystal':
                 self._draw_crystal(draw, x, y, size, color)
+            elif shape_type == 'orb':
+                self._draw_orb(draw, x, y, size, color)
+            elif shape_type == 'rune':
+                self._draw_rune(draw, x, y, size, color)
             else:
                 self._draw_lightning(draw, x, y, size, color)
         
@@ -180,6 +204,31 @@ class HolographicEffectGenerator:
         ]
         for i in range(len(points) - 1):
             draw.line([points[i], points[i + 1]], fill=color, width=3)
+    
+    def _draw_orb(self, draw, x, y, size, color):
+        """Draw mystical energy orb"""
+        # Outer glow
+        for i in range(3):
+            alpha_color = (*color[:3], max(50, color[3] - i * 30))
+            draw.ellipse([x - size - i*2, y - size - i*2, x + size + i*2, y + size + i*2], fill=alpha_color)
+        
+        # Inner core
+        core_color = (*color[:3], 255)
+        draw.ellipse([x - size//3, y - size//3, x + size//3, y + size//3], fill=core_color)
+    
+    def _draw_rune(self, draw, x, y, size, color):
+        """Draw mystical rune symbol"""
+        # Draw a simple rune-like symbol
+        rune_points = [
+            (x, y - size//2),      # Top
+            (x + size//3, y),      # Right top
+            (x, y + size//2),      # Bottom
+            (x - size//3, y),      # Left top
+        ]
+        draw.polygon(rune_points, fill=color)
+        
+        # Add center dot
+        draw.ellipse([x-2, y-2, x+2, y+2], fill=(*color[:3], 255))
     
     def _draw_magical_border(self, draw, size):
         """Draw mystical border with symbols"""
