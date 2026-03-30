@@ -17,3 +17,6 @@ output/magical_gifs/
 *.json
 !google_trends.json
 !hackernews_trends.json
+
+# Generated GIFs
+static/gifs/
