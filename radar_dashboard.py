@@ -48,19 +48,10 @@ def dashboard():
 def scan_trends():
     """API endpoint to trigger trend scan"""
     try:
-        # Run scan asynchronously
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
-        
         if not _trends_available:
             return jsonify({'success': False, 'error': 'Google Trends scanner not available (missing dependencies)'})
-        # Initialize scanner
         scanner = GoogleTrendsScanner()
-        trends = loop.run_until_complete(scanner.scan_ai_trends())
-        
-        # Save results
-        save_scan_results(trends)
-        
+        trends = scanner.scan_ai_trends()
         return jsonify({
             'success': True,
             'trends_found': len(trends),
@@ -87,30 +78,16 @@ def generate_content():
                 'error': 'No trends available. Run scan first.'
             })
         
-        # Generate content
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
-        
         if not _pipeline_available:
             return jsonify({'success': False, 'error': 'Content pipeline not available (missing dependencies)'})
+
+        import asyncio
         pipeline = MysticalContentPipeline()
-        processed = loop.run_until_complete(pipeline.process_trend_batch(trends[:5]))  # Top 5 trends
-        
-        # Generate newspaper
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        processed = loop.run_until_complete(pipeline.process_trend_batch(trends[:5]))
         newspaper_path = loop.run_until_complete(pipeline.generate_daily_newspaper(processed))
-        
-        return jsonify({
-            'success': True,
-            'content_generated': len(processed),
-            'newspaper_path': newspaper_path,
-            'timestamp': datetime.now().isoformat()
-        })
-        
-    except Exception as e:
-        return jsonify({
-            'success': False,
-            'error': str(e)
-        })
+        loop.close()
 
 @app.route('/api/status')
 def system_status():
