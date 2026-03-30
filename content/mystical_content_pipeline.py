@@ -1,17 +1,19 @@
 # Mystical Content Pipeline for Guild Radar
 # Combines holographic effects with auto-generated content for multi-platform distribution
 
-import webllm
+import os
 import json
 from datetime import datetime
 import asyncio
-from holographic_effects import HolographicEffectGenerator
+from mistralai.client.sdk import Mistral
+from content.holographic_effects import HolographicEffectGenerator
 
 class MysticalContentPipeline:
-    def __init__(self, model_name="Phi-3-mini-4k-instruct"):
-        self.client = webllm
+    def __init__(self, model_name="mistral-small-latest"):
+        api_key = os.environ.get("MISTRAL_API_KEY", "")
+        self.client = Mistral(api_key=api_key)
         self.model_name = model_name
-        self.holographic_generator = HolographicEffectGenerator(model_name)
+        self.holographic_generator = HolographicEffectGenerator()
         
     async def process_trend_batch(self, trends_data):
         """Process a batch of trends with holographic effects and content generation"""
@@ -46,7 +48,7 @@ class MysticalContentPipeline:
         return processed_content
     
     async def _generate_mystical_content(self, trend_data):
-        """Generate Hogwarts-style content for detected trends"""
+        """Generate Guild-style content using Mistral AI"""
         
         prompt = f"""
         You are the mystical content generator for the AI Craftspeople Guild.
@@ -67,31 +69,29 @@ class MysticalContentPipeline:
         5. Includes mystical predictions and warnings
         6. Sounds like it came from Hogwarts' magical newspaper
         
-        Format as JSON with these sections:
-        - headline: Catchy mystical headline
-        - lead_paragraph: Main mystical analysis
-        - technical_insight: Practical AI perspective
-        - guild_recommendation: What craftspeople should do
-        - mystical_prediction: Future magical trajectory
-        - call_to_action: What readers should do next
+        Respond ONLY with a valid JSON object with these keys:
+        headline, lead_paragraph, technical_insight, guild_recommendation, mystical_prediction, call_to_action
         """
         
         try:
-            response = await self.client.chat.completions.create(
+            response = self.client.chat.complete(
                 model=self.model_name,
                 messages=[{"role": "user", "content": prompt}],
                 max_tokens=1500,
                 temperature=0.8
             )
             
-            content_text = response.choices[0].message.content
+            content_text = response.choices[0].message.content.strip()
+            # Strip markdown code fences if present
+            if content_text.startswith("```"):
+                content_text = content_text.split("```")[1]
+                if content_text.startswith("json"):
+                    content_text = content_text[4:]
             
-            # Parse JSON response
             try:
-                content = json.loads(content_text)
+                return json.loads(content_text)
             except json.JSONDecodeError:
-                # Fallback if JSON parsing fails
-                content = {
+                return {
                     'headline': f"✨ {trend_data.get('title', 'Mystical Pattern Detected')} ✨",
                     'lead_paragraph': content_text[:300],
                     'technical_insight': "Mystical energies align with emerging AI patterns.",
@@ -99,8 +99,6 @@ class MysticalContentPipeline:
                     'mystical_prediction': trend_data.get('prediction', '🔮 Monitoring...'),
                     'call_to_action': "Join the Guild Council to discuss further."
                 }
-            
-            return content
             
         except Exception as e:
             print(f"❌ Content generation failed: {e}")
