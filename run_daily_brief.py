@@ -2,6 +2,7 @@
 """Generate today's brief from all sources and post to Discord."""
 import os
 from pathlib import Path
+from pathlib import Path
 
 # Load .env
 env_file = Path(__file__).parent / ".env"
@@ -16,6 +17,7 @@ from sources import hackernews, arxiv, google_trends, reddit
 from scoring.scorer import rank_topics
 from output.brief import generate_brief, save_brief
 from deliver_brief import post_to_discord
+import subprocess
 
 print("Scraping all sources...")
 all_topics = reddit.scrape() + hackernews.scrape() + arxiv.scrape() + google_trends.scrape()
@@ -32,3 +34,14 @@ if webhook:
     print("Posted to Discord.")
 else:
     print("No webhook set, skipping Discord post.")
+
+# Rebuild and publish GitHub Pages site
+try:
+    import publish_pages
+    publish_pages.build_site()
+    subprocess.run(["git", "add", "docs/index.html", f"output/briefs/{Path(path).name}"], check=True)
+    subprocess.run(["git", "commit", "-m", f"Daily brief {Path(path).stem}"], check=True)
+    subprocess.run(["git", "push"], check=True)
+    print("GitHub Pages updated.")
+except Exception as e:
+    print(f"Pages publish failed (non-fatal): {e}")

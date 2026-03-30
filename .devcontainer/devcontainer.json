@@ -3,8 +3,9 @@
     "forwardPorts": [5000],
     "portsAttributes": {
         "5000": {
-            "label": "Flask Dashboard",
-            "onAutoForward": "notify"
+            "label": "The Daily Brief",
+            "onAutoForward": "openBrowserOnce",
+            "visibility": "public"
         }
     },
     "postStartCommand": "bash /workspaces/Guild/startup.sh"

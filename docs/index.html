@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Daily Brief — AI Craftspeople Guild</title>
+  <style>
+    :root {
+      --bg: #0f0f1a;
+      --surface: #1a1a2e;
+      --surface2: #16213e;
+      --accent: #c9a84c;
+      --accent2: #8b4513;
+      --text: #f4e4c1;
+      --text-muted: #a89070;
+      --link: #d4b96a;
+      --border: rgba(201,168,76,0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Georgia', 'Times New Roman', serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--accent2) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 40px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 2.6rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      text-shadow: 0 0 20px rgba(201,168,76,0.4);
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgba(201,168,76,0.3); }
+      to   { text-shadow: 0 0 25px rgba(201,168,76,0.7); }
+    }
+    header p { color: var(--text-muted); margin-top: 6px; font-style: italic; }
+    .layout {
+      display: flex;
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 30px 20px;
+      gap: 30px;
+    }
+    aside {
+      width: 200px;
+      flex-shrink: 0;
+    }
+    aside h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    aside ul { list-style: none; }
+    aside ul li { margin-bottom: 6px; }
+    aside ul li a {
+      color: var(--link);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: block;
+      transition: background 0.2s;
+    }
+    aside ul li a:hover { background: var(--border); }
+    aside ul li a.active { background: var(--border); color: var(--accent); }
+    main {
+      flex: 1;
+      min-width: 0;
+    }
+    .brief-section h1 {
+      font-size: 1.9rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .brief-section .subtitle {
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 18px;
+    }
+    .brief-section .lede {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      background: var(--surface2);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+    }
+    .brief-section h2 {
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 24px 0 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    .topic-title {
+      font-weight: bold;
+      color: var(--text);
+      margin-top: 14px;
+      font-size: 1rem;
+    }
+    .topic-meta {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: 2px;
+    }
+    .topic-url a {
+      color: var(--link);
+      font-size: 0.78rem;
+      word-break: break-all;
+      text-decoration: none;
+    }
+    .topic-url a:hover { text-decoration: underline; }
+    .spacer { height: 6px; }
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .layout { flex-direction: column; }
+      aside { width: 100%; }
+      header h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔮 The Daily Brief</h1>
+    <p>AI Craftspeople Guild — Rising Trends in AI</p>
+  </header>
+  <div class="layout">
+    <aside>
+      <h3>Archive</h3>
+      <ul id="archive-list">
+<li><a href="#brief-2026-03-30" onclick="showBrief('2026-03-30')">2026-03-30</a></li>
+<li><a href="#brief-2026-03-27" onclick="showBrief('2026-03-27')">2026-03-27</a></li>
+<li><a href="#brief-2026-03-26" onclick="showBrief('2026-03-26')">2026-03-26</a></li>
+<li><a href="#brief-2026-03-25" onclick="showBrief('2026-03-25')">2026-03-25</a></li>
+      </ul>
+    </aside>
+    <main id="brief-container">
+<section id="brief-2026-03-30" class="brief-section" style="display:block">
+<h1>Guild Radar Brief — 2026-03-30</h1>
+<div class='spacer'></div>
+<p class='lede'>🔮 **Rising AI Topics** — Catch the wave before it peaks!</p>
+<div class='spacer'></div>
+<h2>General Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ As a math student, which AI is better to help study math: Chatgpt or Mathos AI?</div><div class='topic-meta'>(Score: 716.23, Source: reddit)</div>
+<div class='topic-url'><a href='https://www.reddit.com/r/OpenAI/comments/1s7j6ik/as_a_math_student_which_ai_is_better_to_help/' target='_blank' rel='noopener'>https://www.reddit.com/r/OpenAI/comments/1s7j6ik/as_a_math_student_which_ai_is_better_to_help/</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ I customized ChatGPT to be like JARVIS from iron man</div><div class='topic-meta'>(Score: 237.33, Source: reddit)</div>
+<div class='topic-url'><a href='https://www.reddit.com/r/ChatGPT/comments/1s7j07o/i_customized_chatgpt_to_be_like_jarvis_from_iron/' target='_blank' rel='noopener'>https://www.reddit.com/r/ChatGPT/comments/1s7j07o/i_customized_chatgpt_to_be_like_jarvis_from_iron/</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ People keep talking about «AI slop» as if bad output suddenly began the moment AI appeared (read the full text)</div><div class='topic-meta'>(Score: 141.66, Source: reddit)</div>
+<div class='topic-url'><a href='https://www.reddit.com/r/singularity/comments/1s7iv3y/people_keep_talking_about_ai_slop_as_if_bad/' target='_blank' rel='noopener'>https://www.reddit.com/r/singularity/comments/1s7iv3y/people_keep_talking_about_ai_slop_as_if_bad/</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Alarming study finds that most people just do what ChatGPT tells them, even if it's totally wrong</div><div class='topic-meta'>(Score: 91.58, Source: reddit)</div>
+<div class='topic-url'><a href='https://www.reddit.com/r/ChatGPT/comments/1s7ioct/alarming_study_finds_that_most_people_just_do/' target='_blank' rel='noopener'>https://www.reddit.com/r/ChatGPT/comments/1s7ioct/alarming_study_finds_that_most_people_just_do/</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Chat GPT refuses to adhere to spec</div><div class='topic-meta'>(Score: 56.05, Source: reddit)</div>
+<div class='topic-url'><a href='https://www.reddit.com/r/ChatGPT/comments/1s7ijc4/chat_gpt_refuses_to_adhere_to_spec/' target='_blank' rel='noopener'>https://www.reddit.com/r/ChatGPT/comments/1s7ijc4/chat_gpt_refuses_to_adhere_to_spec/</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ ChatGPT's answers too long, verbose and a lot of noises</div><div class='topic-meta'>(Score: 56.0, Source: reddit)</div>
+<div class='topic-url'><a href='https://www.reddit.com/r/ChatGPT/comments/1s7ij9h/chatgpts_answers_too_long_verbose_and_a_lot_of/' target='_blank' rel='noopener'>https://www.reddit.com/r/ChatGPT/comments/1s7ij9h/chatgpts_answers_too_long_verbose_and_a_lot_of/</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ SWE-bench scores without scaffold details are meaningless</div><div class='topic-meta'>(Score: 29.07, Source: reddit)</div>
+<div class='topic-url'><a href='https://www.reddit.com/r/LocalLLaMA/comments/1s7i7w8/swebench_scores_without_scaffold_details_are/' target='_blank' rel='noopener'>https://www.reddit.com/r/LocalLLaMA/comments/1s7i7w8/swebench_scores_without_scaffold_details_are/</a></div>
+<div class='spacer'></div>
+<h2>Fear Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Antigravity + Gemini flash is working well for me, I but Love to replace it with LOCAL AI.</div><div class='topic-meta'>(Score: 73.84, Source: reddit)</div>
+<div class='topic-url'><a href='https://www.reddit.com/r/LocalLLaMA/comments/1s7imwn/antigravity_gemini_flash_is_working_well_for_me_i/' target='_blank' rel='noopener'>https://www.reddit.com/r/LocalLLaMA/comments/1s7imwn/antigravity_gemini_flash_is_working_well_for_me_i/</a></div>
+<div class='spacer'></div>
+<h2>Technical Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ I built a zero-setup cost tracker for Claude Code because I was tired of burning through limits blindly (open source)</div><div class='topic-meta'>(Score: 72.86, Source: reddit)</div>
+<div class='topic-url'><a href='https://www.reddit.com/r/ClaudeAI/comments/1s7imnr/i_built_a_zerosetup_cost_tracker_for_claude_code/' target='_blank' rel='noopener'>https://www.reddit.com/r/ClaudeAI/comments/1s7imnr/i_built_a_zerosetup_cost_tracker_for_claude_code/</a></div>
+<div class='spacer'></div>
+<h2>Regulatory Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ ✨ ChatGPT won't let you type until Cloudflare reads your React state ✨</div><div class='topic-meta'>(Score: 34.61, Source: hackernews)</div>
+<div class='topic-url'><a href='https://www.buchodi.com/chatgpt-wont-let-you-type-until-cloudflare-reads-your-react-state-i-decrypted-the-program-that-does-it/' target='_blank' rel='noopener'>https://www.buchodi.com/chatgpt-wont-let-you-type-until-cloudflare-reads-your-react-state-i-decrypted-the-program-that-does-it/</a></div>
+<div class='spacer'></div>
+
+</section>
+<section id="brief-2026-03-27" class="brief-section" style="display:none">
+<h1>Guild Radar Brief — 2026-03-27</h1>
+<div class='spacer'></div>
+<p class='lede'>🔮 **Rising AI Topics** — Catch the wave before it peaks!</p>
+<div class='spacer'></div>
+<h2>General Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ ✨ AI prompt-engineering mega-thread ✨</div><div class='topic-meta'>(Score: 2.59, Source: reddit)</div>
+<div class='topic-url'><a href='https://reddit.com/r/technology' target='_blank' rel='noopener'>https://reddit.com/r/technology</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ AnalogAgent: Self-Improving Analog Circuit Design Automation with LLM Agents</div><div class='topic-meta'>(Score: 1.37, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23910' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23910</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ LLMs Do Not Grade Essays Like Humans</div><div class='topic-meta'>(Score: 1.23, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23714' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23714</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Prompt Compression in Production Task Orchestration: A Pre-Registered Randomized Trial</div><div class='topic-meta'>(Score: 1.16, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23525' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23525</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ From Physician Expertise to Clinical Agents: Preserving, Standardizing, and Scaling Physicians' Medical Expertise with Lightweight LLM</div><div class='topic-meta'>(Score: 1.08, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23520' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23520</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Fast and Faithful: Real-Time Verification for Long-Document Retrieval-Augmented Generation Systems</div><div class='topic-meta'>(Score: 1.01, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23508' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23508</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ PLDR-LLMs Reason At Self-Organized Criticality</div><div class='topic-meta'>(Score: 0.93, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23539' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23539</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Learning-guided Prioritized Planning for Lifelong Multi-Agent Path Finding in Warehouse Automation</div><div class='topic-meta'>(Score: 0.87, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23838' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23838</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ S-Path-RAG: Semantic-Aware Shortest-Path Retrieval Augmented Generation for Multi-Hop Knowledge Graph Question Answering</div><div class='topic-meta'>(Score: 0.87, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23512' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23512</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ M3T: Discrete Multi-Modal Motion Tokens for Sign Language Production</div><div class='topic-meta'>(Score: 0.87, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23617' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23617</a></div>
+<div class='spacer'></div>
+<h2>Technical Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ MSA: Memory Sparse Attention for Efficient End-to-End Memory Model Scaling to 100M Tokens</div><div class='topic-meta'>(Score: 1.45, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23516' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23516</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Prototype Fusion: A Training-Free Multi-Layer Approach to OOD Detection</div><div class='topic-meta'>(Score: 1.16, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23677' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23677</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Training a Large Language Model for Medical Coding Using Privacy-Preserving Synthetic Clinical Data</div><div class='topic-meta'>(Score: 1.08, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23515' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23515</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Leveraging Computerized Adaptive Testing for Cost-effective Evaluation of Large Language Models in Medical Benchmarking</div><div class='topic-meta'>(Score: 0.93, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23506' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23506</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Beyond Masks: Efficient, Flexible Diffusion Language Models via Deletion-Insertion Processes</div><div class='topic-meta'>(Score: 0.87, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23507' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23507</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Cluster-R1: Large Reasoning Models Are Instruction-following Clustering Agents</div><div class='topic-meta'>(Score: 0.87, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23518' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23518</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Can LLM Agents Be CFOs? A Benchmark for Resource Allocation in Dynamic Enterprise Environments</div><div class='topic-meta'>(Score: 0.79, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23638' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23638</a></div>
+<div class='spacer'></div>
+<h2>Fear Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Internal Safety Collapse in Frontier Large Language Models</div><div class='topic-meta'>(Score: 1.23, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23509' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23509</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Evaluating a Multi-Agent Voice-Enabled Smart Speaker for Care Homes: A Safety-Focused Framework</div><div class='topic-meta'>(Score: 1.01, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23625' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23625</a></div>
+<div class='spacer'></div>
+<h2>Regulatory Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ DUPLEX: Agentic Dual-System Planning via LLM-Driven Information Extraction</div><div class='topic-meta'>(Score: 0.93, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23909' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23909</a></div>
+<div class='spacer'></div>
+
+</section>
+<section id="brief-2026-03-26" class="brief-section" style="display:none">
+<h1>Guild Radar Brief — 2026-03-26</h1>
+<div class='spacer'></div>
+<p class='lede'>🔮 **Rising AI Topics** — Catch the wave before it peaks!</p>
+<div class='spacer'></div>
+<h2>General Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ ✨ AI prompt-engineering mega-thread ✨</div><div class='topic-meta'>(Score: 2.59, Source: reddit)</div>
+<div class='topic-url'><a href='https://reddit.com/r/technology' target='_blank' rel='noopener'>https://reddit.com/r/technology</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ AnalogAgent: Self-Improving Analog Circuit Design Automation with LLM Agents</div><div class='topic-meta'>(Score: 1.51, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23910' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23910</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ LLMs Do Not Grade Essays Like Humans</div><div class='topic-meta'>(Score: 1.35, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23714' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23714</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Prompt Compression in Production Task Orchestration: A Pre-Registered Randomized Trial</div><div class='topic-meta'>(Score: 1.28, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23525' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23525</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ From Physician Expertise to Clinical Agents: Preserving, Standardizing, and Scaling Physicians' Medical Expertise with Lightweight LLM</div><div class='topic-meta'>(Score: 1.19, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23520' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23520</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Fast and Faithful: Real-Time Verification for Long-Document Retrieval-Augmented Generation Systems</div><div class='topic-meta'>(Score: 1.12, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23508' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23508</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ PLDR-LLMs Reason At Self-Organized Criticality</div><div class='topic-meta'>(Score: 1.03, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23539' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23539</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Learning-guided Prioritized Planning for Lifelong Multi-Agent Path Finding in Warehouse Automation</div><div class='topic-meta'>(Score: 0.96, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23838' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23838</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ S-Path-RAG: Semantic-Aware Shortest-Path Retrieval Augmented Generation for Multi-Hop Knowledge Graph Question Answering</div><div class='topic-meta'>(Score: 0.96, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23512' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23512</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ M3T: Discrete Multi-Modal Motion Tokens for Sign Language Production</div><div class='topic-meta'>(Score: 0.96, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23617' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23617</a></div>
+<div class='spacer'></div>
+<h2>Technical Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ MSA: Memory Sparse Attention for Efficient End-to-End Memory Model Scaling to 100M Tokens</div><div class='topic-meta'>(Score: 1.6, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23516' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23516</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Prototype Fusion: A Training-Free Multi-Layer Approach to OOD Detection</div><div class='topic-meta'>(Score: 1.28, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23677' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23677</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Training a Large Language Model for Medical Coding Using Privacy-Preserving Synthetic Clinical Data</div><div class='topic-meta'>(Score: 1.19, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23515' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23515</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Leveraging Computerized Adaptive Testing for Cost-effective Evaluation of Large Language Models in Medical Benchmarking</div><div class='topic-meta'>(Score: 1.03, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23506' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23506</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Beyond Masks: Efficient, Flexible Diffusion Language Models via Deletion-Insertion Processes</div><div class='topic-meta'>(Score: 0.96, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23507' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23507</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Cluster-R1: Large Reasoning Models Are Instruction-following Clustering Agents</div><div class='topic-meta'>(Score: 0.96, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23518' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23518</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Can LLM Agents Be CFOs? A Benchmark for Resource Allocation in Dynamic Enterprise Environments</div><div class='topic-meta'>(Score: 0.87, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23638' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23638</a></div>
+<div class='spacer'></div>
+<h2>Fear Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Internal Safety Collapse in Frontier Large Language Models</div><div class='topic-meta'>(Score: 1.35, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23509' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23509</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Evaluating a Multi-Agent Voice-Enabled Smart Speaker for Care Homes: A Safety-Focused Framework</div><div class='topic-meta'>(Score: 1.12, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23625' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23625</a></div>
+<div class='spacer'></div>
+<h2>Regulatory Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ DUPLEX: Agentic Dual-System Planning via LLM-Driven Information Extraction</div><div class='topic-meta'>(Score: 1.03, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.23909' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.23909</a></div>
+<div class='spacer'></div>
+
+</section>
+<section id="brief-2026-03-25" class="brief-section" style="display:none">
+<h1>Guild Radar Brief — 2026-03-25</h1>
+<div class='spacer'></div>
+<p class='lede'>🔮 **Rising AI Topics** — Catch the wave before it peaks!</p>
+<div class='spacer'></div>
+<h2>General Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ ✨ AI prompt-engineering mega-thread ✨</div><div class='topic-meta'>(Score: 2.59, Source: reddit)</div>
+<div class='topic-url'><a href='https://reddit.com/r/technology' target='_blank' rel='noopener'>https://reddit.com/r/technology</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Tiny Inference-Time Scaling with Latent Verifiers</div><div class='topic-meta'>(Score: 1.36, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22492' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22492</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Whether, Not Which: Mechanistic Interpretability Reveals Dissociable Affect Reception and Emotion Categorization in LLMs</div><div class='topic-meta'>(Score: 1.12, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22295' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22295</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Less is More: Adapting Text Embeddings for Low-Resource Languages with Small Scale Noisy Synthetic Data</div><div class='topic-meta'>(Score: 1.06, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22290' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22290</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ LGSE: Lexically Grounded Subword Embedding Initialization for Low-Resource Language Adaptation</div><div class='topic-meta'>(Score: 1.06, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22629' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22629</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ TIPS: Turn-Level Information-Potential Reward Shaping for Search-Augmented LLMs</div><div class='topic-meta'>(Score: 0.97, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22293' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22293</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Improving LLM Predictions via Inter-Layer Structural Encoders</div><div class='topic-meta'>(Score: 0.97, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22665' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22665</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ HyFI: Hyperbolic Feature Interpolation for Brain-Vision Alignment</div><div class='topic-meta'>(Score: 0.9, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22721' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22721</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Sparse but Critical: A Token-Level Analysis of Distributional Shifts in RLVR Fine-Tuning of LLMs</div><div class='topic-meta'>(Score: 0.82, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22446' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22446</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ LLM-guided headline rewriting for clickability enhancement without clickbait</div><div class='topic-meta'>(Score: 0.82, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22459' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22459</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ From Instructions to Assistance: a Dataset Aligning Instruction Manuals with Assembly Videos for Evaluating Multimodal LLMs</div><div class='topic-meta'>(Score: 0.82, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22321' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22321</a></div>
+<div class='spacer'></div>
+<h2>Technical Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ AgriPestDatabase-v1.0: A Structured Insect Dataset for Training Agricultural Large Language Model</div><div class='topic-meta'>(Score: 1.43, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22777' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22777</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Multi-Method Validation of Large Language Model Medical Translation Across High- and Low-Resource Languages</div><div class='topic-meta'>(Score: 1.12, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22642' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22642</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Detecting Non-Membership in LLM Training Data via Rank Correlations</div><div class='topic-meta'>(Score: 1.12, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22707' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22707</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Lie to Me: How Faithful Is Chain-of-Thought Reasoning in Reasoning Models?</div><div class='topic-meta'>(Score: 1.06, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22582' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22582</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Benchmarking Multi-Agent LLM Architectures for Financial Document Processing: A Comparative Study of Orchestration Patterns, Cost-Accuracy Tradeoffs and Production Scaling Strategies</div><div class='topic-meta'>(Score: 0.97, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22651' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22651</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Evaluating Prompting Strategies for Chart Question Answering with Large Language Models</div><div class='topic-meta'>(Score: 0.97, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22288' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22288</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Evaluating Large Language Models' Responses to Sexual and Reproductive Health Queries in Nepali</div><div class='topic-meta'>(Score: 0.97, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22291' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22291</a></div>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Computational Arbitrage in AI Model Markets</div><div class='topic-meta'>(Score: 0.75, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22404' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22404</a></div>
+<div class='spacer'></div>
+<h2>Regulatory Topics</h2>
+<div class='spacer'></div>
+<div class='topic-title'>✦ Dynamic Fusion-Aware Graph Convolutional Neural Network for Multimodal Emotion Recognition in Conversations</div><div class='topic-meta'>(Score: 0.9, Source: arxiv)</div>
+<div class='topic-url'><a href='https://arxiv.org/abs/2603.22345' target='_blank' rel='noopener'>https://arxiv.org/abs/2603.22345</a></div>
+<div class='spacer'></div>
+
+</section>
+    </main>
+  </div>
+  <footer>Updated 2026-03-30 21:07 UTC &nbsp;·&nbsp; <a href="https://github.com/Mysticbirdie/Guild" style="color:inherit">Guild on GitHub</a></footer>
+  <script>
+    function showBrief(date) {
+      document.querySelectorAll('.brief-section').forEach(s => s.style.display = 'none');
+      document.querySelectorAll('#archive-list a').forEach(a => a.classList.remove('active'));
+      const section = document.getElementById('brief-' + date);
+      if (section) section.style.display = 'block';
+      const link = document.querySelector('#archive-list a[href="#brief-' + date + '"]');
+      if (link) link.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+    // Mark today's link active on load
+    const firstLink = document.querySelector('#archive-list a');
+    if (firstLink) firstLink.classList.add('active');
+  </script>
+</body>
+</html>

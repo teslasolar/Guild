@@ -1,13 +1,21 @@
 # Guild Radar Dashboard - Hogwarts Style
 # Local development server with mystical interface
 
-from flask import Flask, render_template, jsonify, request
+from flask import Flask, render_template, jsonify, request, redirect, url_for
 import json
 import os
 from datetime import datetime
 import asyncio
-from content.mystical_content_pipeline import MysticalContentPipeline
-from sources.google_trends import GoogleTrendsScanner
+try:
+    from content.mystical_content_pipeline import MysticalContentPipeline
+    _pipeline_available = True
+except (ImportError, ModuleNotFoundError):
+    _pipeline_available = False
+try:
+    from sources.google_trends import GoogleTrendsScanner
+    _trends_available = True
+except (ImportError, ModuleNotFoundError):
+    _trends_available = False
 
 app = Flask(__name__)
 
@@ -17,6 +25,10 @@ latest_newspaper = ""
 magical_seal = "🦉✨"
 
 @app.route('/')
+def index():
+    return redirect(url_for('dashboard'))
+
+@app.route('/daily-brief')
 def dashboard():
     """Main dashboard with Hogwarts aesthetic"""
     
@@ -40,6 +52,8 @@ def scan_trends():
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
         
+        if not _trends_available:
+            return jsonify({'success': False, 'error': 'Google Trends scanner not available (missing dependencies)'})
         # Initialize scanner
         scanner = GoogleTrendsScanner()
         trends = loop.run_until_complete(scanner.scan_ai_trends())
@@ -77,6 +91,8 @@ def generate_content():
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
         
+        if not _pipeline_available:
+            return jsonify({'success': False, 'error': 'Content pipeline not available (webllm not installed)'})
         # Initialize pipeline (using WebLLM)
         pipeline = MysticalContentPipeline("Phi-3-mini-4k-instruct")
         processed = loop.run_until_complete(pipeline.process_trend_batch(trends[:5]))  # Top 5 trends
@@ -194,4 +210,4 @@ if __name__ == '__main__':
     print("   GET  /api/generate-content - Generate mystical content")
     print("   GET  /api/status - System status")
     
-    app.run(debug=True, port=5000)
+    app.run(host='0.0.0.0', debug=False, port=5000)
