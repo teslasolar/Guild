@@ -13,6 +13,9 @@ aiohttp>=3.9.0
 # Web framework
 flask>=2.3.0
 
+# Server
+gunicorn>=21.2.0
+
 # Development
 pytest>=7.4.0
 python-dotenv>=1.0.0

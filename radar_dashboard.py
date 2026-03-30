@@ -92,9 +92,8 @@ def generate_content():
         asyncio.set_event_loop(loop)
         
         if not _pipeline_available:
-            return jsonify({'success': False, 'error': 'Content pipeline not available (webllm not installed)'})
-        # Initialize pipeline (using WebLLM)
-        pipeline = MysticalContentPipeline("Phi-3-mini-4k-instruct")
+            return jsonify({'success': False, 'error': 'Content pipeline not available (missing dependencies)'})
+        pipeline = MysticalContentPipeline()
         processed = loop.run_until_complete(pipeline.process_trend_batch(trends[:5]))  # Top 5 trends
         
         # Generate newspaper
