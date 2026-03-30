@@ -89,6 +89,19 @@ def generate_content():
         newspaper_path = loop.run_until_complete(pipeline.generate_daily_newspaper(processed))
         loop.close()
 
+        return jsonify({
+            'success': True,
+            'content_generated': len(processed),
+            'newspaper_path': newspaper_path,
+            'timestamp': datetime.now().isoformat()
+        })
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        })
+
 @app.route('/api/status')
 def system_status():
     """API endpoint for system status"""
