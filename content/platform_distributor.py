@@ -78,7 +78,7 @@ class MysticalPlatformDistributor:
         signature = top_trend.get('magical_signature', '🔮 Unknown energies detected')
         trajectory = top_trend.get('trajectory', '🔮 Monitoring...')
         
-        content = f"""📰 **The Daily Prophet** - Guild Radar Mystical Report
+        content = f"""📰 **The Daily Brief** — AI Craftspeople Guild Radar Edition
 
 🔮 **Breaking Pattern**: {title}
 

@@ -8,7 +8,7 @@ def generate_brief(topics, date=None):
     if date is None:
         date = datetime.now().strftime("%Y-%m-%d")
     
-    brief = f"# Guild Radar Brief — {date}\n\n"
+    brief = f"# The Daily Brief — {date}\n*AI Craftspeople Guild Radar Edition*\n\n"
     brief += "🔮 **Rising AI Topics** — Catch the wave before it peaks!\n\n"
     
     # Group by type

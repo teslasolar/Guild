@@ -11,6 +11,80 @@ app = Flask(__name__)
 cached_topics = []
 last_scan = None
 
+def generate_article_html(topic, rank, size='medium'):
+    """Generate HTML for an article with appropriate sizing"""
+    if not topic:
+        return ''
+    
+    score_comps = calculate_score_components(topic)
+    score_total = topic.get('score', 0)
+    source = topic.get('source', 'unknown')
+    
+    source_emoji = {
+        'google_trends': '📊',
+        'hackernews': '🔥',
+        'reddit': '💬',
+        'arxiv': '📚'
+    }
+    
+    emoji = source_emoji.get(source, '📌')
+    source_label = source.replace('_', ' ').title()
+    
+    # Size-specific styling
+    if size == 'large':
+        title_class = 'large-title'
+        hologram_size = 'large'
+        show_details = True
+    elif size == 'medium':
+        title_class = 'medium-title'
+        hologram_size = 'medium'
+        show_details = True
+    else:  # small
+        title_class = 'small-title'
+        hologram_size = 'small'
+        show_details = False
+    
+    html = f'<div class="article-item {size}-article">'
+    
+    # Title with hologram
+    html += f'<div class="article-title {title_class}">'
+    html += f'<span class="article-rank">{rank}</span>'
+    html += f'<span class="title-text">{topic.get("title", "Unknown")}</span>'
+    
+    # Add holographic GIF with size-appropriate dimensions
+    if topic.get('holo_gif'):
+        if hologram_size == 'large':
+            holo_width, holo_height = 100, 75
+        elif hologram_size == 'medium':
+            holo_width, holo_height = 80, 60
+        else:  # small
+            holo_width, holo_height = 60, 45
+            
+        html += f'''<div class="holo-frame" style="width: {holo_width}px; height: {holo_height}px;">
+                <img src="{topic['holo_gif']}" alt="Holographic overlay" class="holo-img" />
+                <div class="holo-overlay"></div>
+            </div>'''
+    
+    html += '</div>'
+    
+    # Meta information
+    html += f'<div class="article-meta">{emoji} {source_label}'
+    if show_details:
+        html += f' | 💫 {topic.get("type", "general").title()}'
+    html += '</div>'
+    
+    # Score (only for larger articles)
+    if show_details:
+        html += f'<div class="article-score">🎯 Score: {score_total:.2f}</div>'
+        html += f'<div class="article-meta">⚡ {score_comps["velocity"]:.1f}% | 🌟 {score_comps["freshness"]:.1f}% | 🎯 {score_comps["relevance"]:.1f}%</div>'
+    
+    # Link
+    if topic.get('url'):
+        html += f'<a href="{topic.get("url", "#")}" class="article-link" target="_blank">Read More →</a>'
+    
+    html += '</div>'
+    return html
+
 def calculate_score_components(topic):
     """Extract score components from a topic."""
     from config import WEIGHTS, GUILD_EXPERTISE, AI_KEYWORDS
@@ -71,7 +145,7 @@ def dashboard():
     <!DOCTYPE html>
     <html>
     <head>
-        <title>✨ The Daily Prophet - AI Edition ✨</title>
+        <title>✨ The Daily Brief — AI Craftspeople Guild Radar Edition ✨</title>
         <meta charset="utf-8">
         <style>
             * {{ margin: 0; padding: 0; box-sizing: border-box; }}
@@ -84,7 +158,7 @@ def dashboard():
             }}
             
             .newspaper {{
-                max-width: 1200px;
+                max-width: 1400px;
                 margin: 20px auto;
                 background: #f9f6e2;
                 border: 8px solid #8b4513;
@@ -142,40 +216,43 @@ def dashboard():
                 padding: 30px;
             }}
             
-            .source-section {{
-                margin-bottom: 40px;
-            }}
-            
-            .source-header {{
-                background: linear-gradient(90deg, #8b4513 0%, #a0522d 100%);
-                color: #f9f6e2;
-                padding: 15px 20px;
-                margin-bottom: 20px;
-                border-left: 6px solid #d4af37;
-                font-size: 24px;
-                font-weight: bold;
-                text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
-            }}
-            
             .topics-grid {{
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+                grid-template-columns: repeat(4, 1fr);
                 gap: 20px;
+                grid-auto-rows: minmax(200px, auto);
             }}
             
             .topic-card {{
                 background: #fff;
                 border: 2px solid #8b4513;
-                padding: 20px;
-                border-radius: 4px;
-                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
                 transition: all 0.3s ease;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
             }}
             
             .topic-card:hover {{
-                box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-                border-color: #d4af37;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.25);
                 transform: translateY(-2px);
+                border-color: #d4af37;
+            }}
+            
+            .topic-card.large {{
+                grid-column: span 2;
+                grid-row: span 2;
+            }}
+            
+            .topic-card.medium {{
+                grid-column: span 2;
+                grid-row: span 1;
+            }}
+            
+            .topic-card.small {{
+                grid-column: span 1;
+                grid-row: span 1;
             }}
             
             .holo-container {{
@@ -293,26 +370,27 @@ def dashboard():
             .holo-frame {{
                 position: relative;
                 display: inline-block;
-                width: 80px;
-                height: 60px;
-                margin-left: 10px;
-                margin-bottom: 5px;
+                width: 60px;
+                height: 45px;
+                margin-left: 8px;
+                margin-bottom: 2px;
                 overflow: hidden;
                 border: 1px solid rgba(214,175,55,.5);
                 border-radius: 6px;
-                box-shadow: 0 0 15px rgba(117, 150, 255, .6),
-                            inset 0 0 40px rgba(255, 255, 255, .1);
+                box-shadow: 0 0 12px rgba(117, 150, 255, .6),
+                            inset 0 0 30px rgba(255, 255, 255, .1);
                 background: linear-gradient(145deg, rgba(16, 11, 30, .5), rgba(28, 19, 50, .6));
                 vertical-align: middle;
                 animation: holo-pulse 3s ease-in-out infinite, holo-float 6s ease-in-out infinite;
                 cursor: pointer;
                 transition: all 0.3s ease;
+                flex-shrink: 0;
             }}
             
             .holo-frame:hover {{
                 transform: scale(1.1);
-                box-shadow: 0 0 25px rgba(99, 214, 255, .9),
-                            inset 0 0 60px rgba(255, 255, 255, .2);
+                box-shadow: 0 0 20px rgba(99, 214, 255, .9),
+                            inset 0 0 50px rgba(255, 255, 255, .2);
             }}
             
             .holo-img {{
@@ -369,19 +447,32 @@ def dashboard():
             
             .holo-frame {{
                 position: relative;
+                display: inline-block;
+                width: 60px;
+                height: 45px;
+                margin-left: 8px;
+                margin-bottom: 2px;
                 overflow: hidden;
                 border: 1px solid rgba(214,175,55,.5);
-                border-radius: 10px;
-                box-shadow: 0 0 30px rgba(117, 150, 255, .8),
-                          inset 0 0 80px rgba(255, 255, 255, .15);
+                border-radius: 6px;
+                box-shadow: 0 0 12px rgba(117, 150, 255, .6),
+                            inset 0 0 30px rgba(255, 255, 255, .1);
                 background: linear-gradient(145deg, rgba(16, 11, 30, .5), rgba(28, 19, 50, .6));
+                vertical-align: middle;
+                animation: holo-pulse 3s ease-in-out infinite, holo-float 6s ease-in-out infinite;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                flex-shrink: 0;
             }}
             .holo-img {{
                 width: 100%;
-                height: auto;
+                height: 100%;
+                object-fit: cover;
                 display: block;
                 mix-blend-mode: screen;
-                animation: shimmer 4s ease-in-out infinite;
+                animation: shimmer 4s ease-in-out infinite, holo-rotate 20s linear infinite;
+                border-radius: 4px;
+                filter: contrast(1.2) brightness(1.1);
             }}
             @keyframes shimmer {{
                 0%, 100% {{ filter: drop-shadow(0 0 0 #aaf); opacity: 0.96; }}
@@ -392,19 +483,21 @@ def dashboard():
                 inset: 0;
                 pointer-events: none;
                 background: radial-gradient(circle at 20% 30%, rgba(99, 214, 255, .25), transparent 40%),
-                          radial-gradient(circle at 80% 20%, rgba(255, 192, 203, .2), transparent 35%);
-                animation: sprite-glow 6s linear infinite;
+                            radial-gradient(circle at 80% 20%, rgba(255, 192, 203, .2), transparent 35%),
+                            conic-gradient(from 0deg, transparent, rgba(255, 215, 0, .1), transparent);
+                animation: sprite-glow 6s linear infinite, overlay-spin 15s linear infinite;
+                border-radius: 4px;
             }}
-            @keyframes sprite-glow {{
-                from {{ opacity: .35; transform: translate(0,0); }}
-                to   {{ opacity: .15; transform: translate(20px,-20px); }}
+            @keyframes overlay-spin {{
+                from {{ transform: rotate(0deg); }}
+                to {{ transform: rotate(360deg); }}
             }}
         </style>
     </head>
     <body>
         <div class="newspaper">
             <div class="header">
-                <div class="masthead">✨ THE DAILY PROPHET ✨</div>
+                <div class="masthead">✨ THE DAILY BRIEF ✨</div>
                 <div class="tagline">AI Craftspeople Guild Radar Edition</div>
             </div>
             
@@ -428,12 +521,15 @@ def dashboard():
             </div>
             
             <div class="content">
+                <div class="topics-grid">
     """
     
-    # Display top 20 topics in global rank order
-    html += '<div class="source-section"><div class="source-header">🔮 Top 20 Rising Topics - Cross-Source Rankings</div><div class="topics-grid">'
+    # Define card sizes for a nice 4-column layout with varying sizes
+    card_sizes = ['large', 'medium', 'small', 'small', 'medium', 'small', 'small', 'small', 
+                  'small', 'small', 'small', 'small', 'small', 'small', 'small', 'small']
     
-    for global_rank, topic in enumerate(top_topics, 1):
+    for i, topic in enumerate(top_topics[:16]):  # Show top 16 topics
+        card_size = card_sizes[i] if i < len(card_sizes) else 'small'
         score_comps = calculate_score_components(topic)
         score_total = topic.get('score', 0)
         source = topic.get('source', 'unknown')
@@ -449,21 +545,30 @@ def dashboard():
         source_label = source.replace('_', ' ').title()
         
         html += f"""
-        <div class="topic-card">
+        <div class="topic-card {card_size}">
             <div class="topic-title">
-                <span class="topic-rank">{global_rank}</span>
+                <span class="topic-rank">{i+1}</span>
                 {topic.get('title', 'Unknown')}
-                """
-        
-        # Add holographic GIF inline with title if available
+        """
+        # Add holographic GIF (same size for all cards)
         if topic.get('holo_gif'):
             html += f'''<div class="holo-frame">
                     <img src="{topic['holo_gif']}" alt="Holographic overlay" class="holo-img" />
                     <div class="holo-overlay"></div>
                 </div>'''
-        
+        html += "</div>"
+
+        # Add real article image if available
+        if topic.get('image_url'):
+            html += f'''<div style="width:100%;text-align:center;margin-bottom:8px;">
+                <img src="{topic['image_url']}" alt="Article image" style="max-width:95%;max-height:120px;border-radius:6px;box-shadow:0 2px 8px #d4af3740;margin-top:6px;object-fit:cover;" />
+            </div>'''
+
+        # Add summary if available
+        if topic.get('summary'):
+            html += f'''<div style="font-size:13px;color:#333;margin-bottom:8px;line-height:1.5;">{topic['summary']}</div>'''
+
         html += f"""
-            </div>
             <div class="topic-meta">
                 {emoji} {source_label} | 💫 {topic.get('type', 'general').title()}
             </div>
@@ -488,22 +593,16 @@ def dashboard():
                     </div>
                 </div>
             </div>
-            <div>
-                <span class="topic-type">{topic.get('type', 'general').upper()}</span>
-            </div>
             <div class="topic-meta">
                 Engagement: {topic.get('engagement', 0)} | Age: {topic.get('age_hours', 0)}h
             </div>
         """
-        
         if topic.get('url'):
             html += f'<a href="{topic.get("url", "#")}" class="topic-link" target="_blank">Read More →</a>'
-        
         html += '</div>'
     
-    html += '</div></div>'
-    
     html += """
+                </div>
             </div>
         </div>
     </body>
