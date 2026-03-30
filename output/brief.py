@@ -13,7 +13,7 @@ def generate_brief(topics, date=None):
     
     # Group by type
     by_type = {}
-    for topic in topics[:20]:  # top 20
+    for topic in topics[:10]:  # top 10
         ttype = topic.get("type", "general")
         if ttype not in by_type:
             by_type[ttype] = []

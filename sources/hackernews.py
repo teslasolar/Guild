@@ -142,7 +142,22 @@ def scrape():
                 }
             ]
         scanner.save_results(stories)
-        return stories
+        # Normalize fields so the scorer can rank HN alongside other sources
+        normalized = []
+        now = datetime.now().timestamp()
+        for s in stories:
+            hn_score = s.get('score', 0)
+            hn_comments = s.get('comments', 0)
+            time_posted = s.get('time_posted', 0) or now
+            age_hours = max((now - time_posted) / 3600, 0.1)
+            normalized.append({
+                **s,
+                'source': 'hackernews',
+                'score_raw': hn_score,
+                'engagement': hn_score + hn_comments * 2,
+                'age_hours': round(age_hours, 1),
+            })
+        return normalized
     except Exception as e:
         print(f"❌ Hacker News scrape failed: {e}")
         return []

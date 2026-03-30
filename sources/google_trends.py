@@ -123,9 +123,19 @@ def scrape():
     scanner = GoogleTrendsScanner()
     try:
         trends = scanner.scan_ai_trends()
-        # Optionally save a local copy for debugging
         scanner.save_results(trends, filename='google_trends.json')
-        return trends
+        # Normalize fields so the scorer can rank GT alongside other sources
+        normalized = []
+        for t in trends:
+            volume = t.get('volume', 1) or 1
+            normalized.append({
+                **t,
+                'source': 'google_trends',
+                'score_raw': volume * 10,
+                'engagement': volume * 20,
+                'age_hours': 1,  # trending = very fresh
+            })
+        return normalized
     except Exception as e:
         print(f"❌ Google Trends scrape() failed: {e}")
         return []

@@ -6,5 +6,6 @@
             "label": "Flask Dashboard",
             "onAutoForward": "notify"
         }
-    }
+    },
+    "postStartCommand": "bash /workspaces/Guild/startup.sh"
 }

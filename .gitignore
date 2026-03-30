@@ -1,0 +1,19 @@
+# Environment / secrets
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Output / generated
+output/article_gifs/
+output/daily_newspaper/
+output/magical_gifs/
+*.json
+!google_trends.json
+!hackernews_trends.json
