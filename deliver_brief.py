@@ -28,8 +28,15 @@ WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL", "")
 BRIEFS_DIR = Path(__file__).parent / "output" / "briefs"
 
 
+def _suppress_embeds(text: str) -> str:
+    """Wrap bare URLs in <> so Discord does not generate link previews."""
+    import re
+    return re.sub(r'(?<![<\(])(https?://\S+)(?![>\)])', r'<\1>', text)
+
+
 def post_to_discord(text: str, webhook_url: str) -> None:
     """Split text into ≤1900-char chunks and post each to Discord."""
+    text = _suppress_embeds(text)
     lines = text.splitlines(keepends=True)
     chunks, current = [], ""
 
@@ -44,7 +51,9 @@ def post_to_discord(text: str, webhook_url: str) -> None:
         chunks.append(current)
 
     for i, chunk in enumerate(chunks, 1):
-        resp = requests.post(webhook_url, json={"content": chunk}, timeout=10)
+        # flags=4 suppresses link embeds at the API level as a belt-and-suspenders measure
+        payload = {"content": chunk, "flags": 4}
+        resp = requests.post(webhook_url, json=payload, timeout=10)
         resp.raise_for_status()
         print(f"  posted chunk {i}/{len(chunks)} ({len(chunk)} chars)")
 
