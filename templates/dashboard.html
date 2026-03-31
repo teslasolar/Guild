@@ -243,7 +243,7 @@
     
     <script>
         async function scanTrends() {
-            showMessage('🔮 Scanning mystical AI patterns...', 'loading');
+            showMessage('🔮 Scanning mystical AI patterns... (may take 30s)', 'loading');
             
             try {
                 const response = await fetch('/api/scan');
@@ -251,7 +251,19 @@
                 
                 if (data.success) {
                     showMessage(`✨ Found ${data.trends_found} mystical trends!`, 'success');
-                    setTimeout(() => location.reload(), 2000);
+                    // Update trends in DOM directly
+                    const container = document.getElementById('trends-container');
+                    container.innerHTML = '';
+                    (data.data || []).forEach(trend => {
+                        container.innerHTML += `
+                        <div class="trend-item">
+                            <div class="trend-title">${trend.title}</div>
+                            <div class="trend-metrics">📊 Volume: ${trend.volume || 0} | 📈 Growth: ${trend.growth_rate || 0}%</div>
+                            <div class="magical-signature">🔮 ${trend.magical_signature || '🔮 Unknown energies detected'}</div>
+                            <div class="trend-metrics">🚀 ${trend.prediction || '🔮 Monitoring...'}</div>
+                        </div>`;
+                    });
+                    document.getElementById('trends-count').textContent = data.trends_found;
                 } else {
                     showMessage(`❌ Scan failed: ${data.error}`, 'error');
                 }
@@ -261,7 +273,7 @@
         }
         
         async function generateContent() {
-            showMessage('📰 Generating mystical newspaper...', 'loading');
+            showMessage('📰 Generating mystical newspaper with Mistral AI... (may take 60s)', 'loading');
             
             try {
                 const response = await fetch('/api/generate-content');
@@ -269,7 +281,9 @@
                 
                 if (data.success) {
                     showMessage(`✨ Generated content for ${data.content_generated} trends!`, 'success');
-                    setTimeout(() => location.reload(), 2000);
+                    if (data.newspaper_html) {
+                        document.getElementById('newspaper-content').innerHTML = data.newspaper_html;
+                    }
                 } else {
                     showMessage(`❌ Content generation failed: ${data.error}`, 'error');
                 }
@@ -282,15 +296,11 @@
             try {
                 const response = await fetch('/api/status');
                 const data = await response.json();
-                
                 document.getElementById('system-status').textContent = data.status;
-                document.getElementById('last-scan').textContent = new Date(data.last_scan).toLocaleString();
-                
-                // Update trends count
-                const trendsContainer = document.getElementById('trends-container');
-                const trendItems = trendsContainer.querySelectorAll('.trend-item');
+                document.getElementById('last-scan').textContent = data.last_scan !== 'Never' 
+                    ? new Date(data.last_scan).toLocaleString() : 'Never';
+                const trendItems = document.getElementById('trends-container').querySelectorAll('.trend-item');
                 document.getElementById('trends-count').textContent = trendItems.length;
-                
             } catch (error) {
                 console.error('Status refresh failed:', error);
             }
@@ -299,16 +309,8 @@
         function showMessage(message, type) {
             const messageArea = document.getElementById('message-area');
             messageArea.innerHTML = `<div class="${type}">${message}</div>`;
-            
-            // Auto-hide loading messages
-            if (type === 'loading') {
-                setTimeout(() => {
-                    messageArea.innerHTML = '';
-                }, 5000);
-            }
         }
         
-        // Initialize status on page load
         document.addEventListener('DOMContentLoaded', refreshStatus);
     </script>
 </body>

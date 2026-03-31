@@ -19,6 +19,10 @@ except (ImportError, ModuleNotFoundError):
 
 app = Flask(__name__)
 
+# In-memory store so scan results survive across requests on the same instance
+_scan_cache = {}
+_newspaper_cache = ""
+
 # Global variables for demo data
 latest_scan_data = {}
 latest_newspaper = ""
@@ -68,16 +72,13 @@ def scan_trends():
 @app.route('/api/generate-content')
 def generate_content():
     """API endpoint to generate mystical content"""
+    global _newspaper_cache
     try:
-        # Get latest trends
         trends = load_latest_scan().get('trends', [])
-        
+
         if not trends:
-            return jsonify({
-                'success': False,
-                'error': 'No trends available. Run scan first.'
-            })
-        
+            return jsonify({'success': False, 'error': 'No trends available. Run Scan first.'})
+
         if not _pipeline_available:
             return jsonify({'success': False, 'error': 'Content pipeline not available (missing dependencies)'})
 
@@ -85,20 +86,30 @@ def generate_content():
         pipeline = MysticalContentPipeline()
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
-        processed = loop.run_until_complete(pipeline.process_trend_batch(trends[:5]))
-        newspaper_path = loop.run_until_complete(pipeline.generate_daily_newspaper(processed))
+        processed = loop.run_until_complete(pipeline.process_trend_batch(trends[:3]))
+        newspaper_html = loop.run_until_complete(pipeline.generate_daily_newspaper(processed))
         loop.close()
+
+        # Cache the newspaper content so it shows on page reload
+        if isinstance(newspaper_html, str):
+            _newspaper_cache = newspaper_html
+        else:
+            # If it returned a file path, try to read it
+            try:
+                with open(newspaper_html, 'r') as f:
+                    _newspaper_cache = f.read()
+            except Exception:
+                _newspaper_cache = f"<p>✨ Generated content for {len(processed)} trends.</p>"
 
         return jsonify({
             'success': True,
             'content_generated': len(processed),
-            'newspaper_path': newspaper_path,
+            'newspaper_html': _newspaper_cache,
             'timestamp': datetime.now().isoformat()
         })
 
     except Exception as e:
-        return jsonify({
-            'success': False,
+        return jsonify({'success': False, 'error': str(e)})
             'error': str(e)
         })
 
@@ -120,7 +131,9 @@ def system_status():
     })
 
 def load_latest_scan():
-    """Load latest scan results"""
+    """Load latest scan results from cache or disk fallback"""
+    if _scan_cache:
+        return _scan_cache
     try:
         if os.path.exists('output/latest_scan.json'):
             with open('output/latest_scan.json', 'r') as f:
@@ -150,42 +163,31 @@ def load_latest_scan():
     }
 
 def load_latest_newspaper():
-    """Load latest newspaper content"""
-    try:
-        # Find latest newspaper file
-        newspaper_dir = 'output/daily_newspaper'
-        if os.path.exists(newspaper_dir):
-            files = [f for f in os.listdir(newspaper_dir) if f.endswith('.html')]
-            if files:
-                latest_file = sorted(files)[-1]
-                with open(os.path.join(newspaper_dir, latest_file), 'r') as f:
-                    return f.read()
-    except Exception:
-        pass
-    
-    # Return demo newspaper content
+    """Load latest newspaper from cache"""
+    if _newspaper_cache:
+        return _newspaper_cache
     return """
     <div class="demo-newspaper">
-        <h2>🔮 Demo: Mystical Trend Detection Active</h2>
+        <h2>🔮 Run a Scan then Generate Content to see the Daily Brief here!</h2>
         <p>The Guild Radar is monitoring magical AI patterns across multiple platforms.</p>
-        <p>Run a scan to generate real mystical content with holographic effects!</p>
     </div>
     """
 
 def save_scan_results(trends):
-    """Save scan results"""
-    os.makedirs('output', exist_ok=True)
-    
-    scan_data = {
+    """Save scan results to cache and disk"""
+    global _scan_cache
+    _scan_cache = {
         'scan_time': datetime.now().isoformat(),
         'trends': trends,
         'trend_count': len(trends)
     }
-    
-    with open('output/latest_scan.json', 'w') as f:
-        json.dump(scan_data, f, indent=2)
-    
-    print(f"🔮 Saved scan results: {len(trends)} trends")
+    try:
+        os.makedirs('output', exist_ok=True)
+        with open('output/latest_scan.json', 'w') as f:
+            json.dump(_scan_cache, f, indent=2)
+    except Exception:
+        pass
+    print(f"🔮 Cached scan results: {len(trends)} trends")
 
 if __name__ == '__main__':
     # Create output directories
