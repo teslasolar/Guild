@@ -110,8 +110,6 @@ def generate_content():
 
     except Exception as e:
         return jsonify({'success': False, 'error': str(e)})
-            'error': str(e)
-        })
 
 @app.route('/api/status')
 def system_status():
