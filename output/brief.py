@@ -2,6 +2,29 @@
 from datetime import datetime
 import os
 
+TYPE_ICONS = {
+    "fear":           "⚠️",
+    "hype":           "🚀",
+    "technical":      "🔬",
+    "drama":          "🎭",
+    "regulatory":     "⚖️",
+    "product_launch": "✨",
+    "general":        "💡",
+}
+
+SOURCE_ICONS = {
+    "reddit":    "📡",
+    "hackernews": "🔶",
+    "arxiv":     "📄",
+    "google":    "📈",
+}
+
+
+def _score_bar(score: float) -> str:
+    """Convert a score (0–1 typical) to a compact visual bar."""
+    filled = min(int(round(score * 5)), 5)
+    return "█" * filled + "░" * (5 - filled)
+
 
 def generate_brief(topics, date=None):
     """Generate a markdown brief from top topics."""
@@ -15,9 +38,15 @@ def generate_brief(topics, date=None):
         source = topic.get("source", "unknown")
         url = topic.get("url", "")
         title = topic.get("title", "")
+        score = topic.get("score", 0.0)
+        topic_type = topic.get("type", "general")
 
-        brief += f"**{i}. {title}**\n"
-        brief += f"Source: {source}"
+        type_icon = TYPE_ICONS.get(topic_type, "💡")
+        source_icon = SOURCE_ICONS.get(source, "🔗")
+        bar = _score_bar(score)
+
+        brief += f"**{i}. {type_icon} {title}**\n"
+        brief += f"{source_icon} {source} | Score: `{bar}` {score:.2f}"
         if url:
             brief += f" | {url}"
         brief += "\n\n"

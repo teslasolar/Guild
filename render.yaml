@@ -11,3 +11,17 @@ services:
         sync: false
       - key: PYTHON_VERSION
         value: 3.12.0
+
+  - type: cron
+    name: guild-daily-brief-cron
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    schedule: "0 15 * * *"
+    startCommand: python run_daily_brief.py
+    envVars:
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: DISCORD_WEBHOOK_URL
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.12.0

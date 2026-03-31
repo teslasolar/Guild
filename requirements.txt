@@ -9,6 +9,7 @@ mistralai>=2.1.0
 # Content generation
 jinja2>=3.1.0
 aiohttp>=3.9.0
+feedparser>=6.0.0  # For arXiv RSS feed parsing
 
 # Web framework
 flask>=2.3.0
