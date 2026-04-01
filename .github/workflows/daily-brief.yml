@@ -31,34 +31,16 @@ jobs:
           pip install -r requirements.txt
           pip install requests
       
-      - name: Fetch latest radar data
+      - name: Configure git identity for auto-commit
         run: |
-          # Update topics from previous radar run or fetch fresh
-          python -c "import json; print(json.dumps({'trends': []}, indent=2))" > google_trends.json
-          
-          # If radar has recent output, use it
-          if [ -f "output/radar_output.json" ]; then
-            cp output/radar_output.json google_trends.json
-          fi
-      
-      - name: Generate daily brief
+          git config --global user.name "Guild Radar Bot"
+          git config --global user.email "guild-bot@users.noreply.github.com"
+
+      - name: Generate and deliver daily brief
         run: |
-          python output/daily_pipeline.py
+          python run_daily_brief.py
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
-          BRIEF_NUM_STORIES: 5
-          BRIEF_NUM_ADS: 2
-          BRIEF_CROSSOVERS: true
-      
-      - name: Commit brief to repository
-        uses: EndBug/add-and-commit@v9
-        with:
-          add: 'output/briefs/'
-          message: 'Daily brief - ${{ github.event.repository.updated_at }}'
-          default_author: github_actions
-          pull_strategy: 'rebase'
       
       - name: Upload brief artifacts
         uses: actions/upload-artifact@v4
