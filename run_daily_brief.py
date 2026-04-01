@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate today's brief from all sources and post to Discord."""
+import importlib
 import os
-from pathlib import Path
+import subprocess
 from pathlib import Path
 
 # Load .env
@@ -13,14 +14,33 @@ if env_file.exists():
             key, _, val = line.partition("=")
             os.environ.setdefault(key.strip(), val.strip())
 
-from sources import hackernews, arxiv, google_trends, reddit
 from scoring.scorer import rank_topics
 from output.brief import generate_brief, save_brief
-from deliver_brief import post_to_discord
-import subprocess
+
+SOURCE_MODULES = ["reddit", "hackernews", "arxiv", "google_trends"]
+
+
+def scrape_source(module_name: str):
+    """Import and scrape a source module without crashing the whole pipeline."""
+    try:
+        module = importlib.import_module(f"sources.{module_name}")
+        scrape_fn = getattr(module, "scrape", None)
+        if scrape_fn is None:
+            print(f"[warn] sources.{module_name} has no scrape()")
+            return []
+
+        topics = scrape_fn() or []
+        print(f"[ok] {module_name}: {len(topics)} topics")
+        return topics
+    except Exception as exc:
+        print(f"[warn] {module_name} scrape failed: {exc}")
+        return []
 
 print("Scraping all sources...")
-all_topics = reddit.scrape() + hackernews.scrape() + arxiv.scrape() + google_trends.scrape()
+all_topics = []
+for source_name in SOURCE_MODULES:
+    all_topics.extend(scrape_source(source_name))
+
 ranked = rank_topics(all_topics)
 
 print(f"Top topics: {len(ranked)}")
@@ -30,8 +50,13 @@ print(f"Brief saved: {path}")
 
 webhook = os.environ.get("DISCORD_WEBHOOK_URL", "")
 if webhook:
-    post_to_discord(brief, webhook)
-    print("Posted to Discord.")
+    try:
+        from deliver_brief import post_to_discord
+
+        post_to_discord(brief, webhook)
+        print("Posted to Discord.")
+    except Exception as exc:
+        print(f"Discord post failed (non-fatal): {exc}")
 else:
     print("No webhook set, skipping Discord post.")
 

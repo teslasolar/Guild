@@ -1,4 +1,8 @@
 name: ✨ Guild Radar Scan 🔮
+
+permissions:
+  contents: write
+
 on:
   schedule:
     - cron: '0 */30 * * *'  # Every 30 minutes
@@ -11,16 +15,17 @@ jobs:
     
     steps:
       - name: 🔮 Initialize Mystical Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         
       - name: 🌟 Setup Python Environment
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.9'
+          python-version: '3.11'
           
       - name: ✨ Install Mystical Dependencies
         run: |
-          pip install pytrends praw scikit-learn webllm jinja2 aiohttp beautifulsoup4
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
           
       - name: 🔮 Run Multi-Platform Scan
         env:
