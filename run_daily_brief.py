@@ -3,6 +3,7 @@
 import importlib
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 # Load .env
@@ -44,6 +45,10 @@ for source_name in SOURCE_MODULES:
 ranked = rank_topics(all_topics)
 
 print(f"Top topics: {len(ranked)}")
+if not ranked:
+    print("ERROR: No ranked topics generated; aborting publish to avoid empty brief.")
+    sys.exit(1)
+
 brief = generate_brief(ranked)
 path = save_brief(brief)
 print(f"Brief saved: {path}")
@@ -56,7 +61,8 @@ if webhook:
         post_to_discord(brief, webhook)
         print("Posted to Discord.")
     except Exception as exc:
-        print(f"Discord post failed (non-fatal): {exc}")
+        print(f"ERROR: Discord post failed: {exc}")
+        sys.exit(1)
 else:
     print("No webhook set, skipping Discord post.")
 
