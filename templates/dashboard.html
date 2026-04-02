@@ -310,8 +310,12 @@
             const messageArea = document.getElementById('message-area');
             messageArea.innerHTML = `<div class="${type}">${message}</div>`;
         }
-        
-        document.addEventListener('DOMContentLoaded', refreshStatus);
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔮 Dashboard initialized');
+            refreshStatus();
+        });
     </script>
 </body>
 </html>

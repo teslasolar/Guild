@@ -1,46 +1,20 @@
 {
-  "scan_time": "2026-04-01T23:53:10.073501",
-  "source_count": 3,
+  "scan_time": "2026-04-01T19:22:50.274705",
+  "source_count": 1,
   "platform": "Hacker News",
   "stories": [
     {
-      "title": "\u2728 Claude wrote a full FreeBSD remote kernel RCE with root shell \u2728",
-      "url": "https://github.com/califio/publications/blob/main/MADBugs/CVE-2026-4747/write-up.md",
-      "score": 241,
-      "comments": 96,
-      "magical_signature": "\u26a1 Lightning bolt of community attention",
-      "trajectory": "\ud83c\udf1f Awakening pattern - MONITOR CLOSELY",
-      "platform": "Hacker News",
-      "timestamp": "2026-04-01T23:53:07.218184",
-      "author": "ishqdehlvi",
-      "time_posted": 1775020908,
-      "image_url": "https://opengraph.githubassets.com/95c7bc5bae239908540bd27bd55c088313942e6bfacdaaf7b3889fe1c2d0d6cf/califio/publications"
-    },
-    {
-      "title": "\u2728 The OpenAI graveyard: All the deals and products that haven't happened \u2728",
-      "url": "https://www.forbes.com/sites/phoebeliu/2026/03/31/openai-graveyard-deals-and-products-havent-happened-openai/",
-      "score": 213,
-      "comments": 171,
-      "magical_signature": "\u26a1 Lightning bolt of community attention",
-      "trajectory": "\ud83d\udcc8 Rising rapidly - DISCUSSION NEEDED",
-      "platform": "Hacker News",
-      "timestamp": "2026-04-01T23:53:08.392451",
-      "author": "dherls",
-      "time_posted": 1775058930,
-      "image_url": null
-    },
-    {
       "title": "\u2728 Show HN: Real-time dashboard for Claude Code agent teams \u2728",
       "url": "https://github.com/simple10/agents-observe",
-      "score": 67,
+      "score": 68,
       "comments": 23,
       "magical_signature": "\ud83d\udcdc Ancient wisdom being rediscovered",
       "trajectory": "\ud83d\udd2e Magical energies gathering - EARLY STAGE",
       "platform": "Hacker News",
-      "timestamp": "2026-04-01T23:53:08.940231",
+      "timestamp": "2026-04-01T19:22:49.451167",
       "author": "simple10",
       "time_posted": 1775060668,
-      "image_url": "https://opengraph.githubassets.com/9584cac65a4fe64c217e124c1ecc604a8cbc169ed7ce1ad1aa223ee52ede3974/simple10/agents-observe"
+      "image_url": "https://opengraph.githubassets.com/4511ed3d6142e69f16c0fc35dbad6861fe29e0ee5070037072913d774a2b7ae5/simple10/agents-observe"
     }
   ]
 }
