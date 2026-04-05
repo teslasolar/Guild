@@ -35,6 +35,7 @@ def _load_module():
           save_brief=MagicMock(return_value="output/briefs/2026-01-01.md"))
     _stub("deliver_brief", post_to_discord=MagicMock())
     _stub("publish_pages", build_site=MagicMock())
+    # config stub: values must stay in sync with config.py WEIGHTS (sum = 1.0)
     _stub("config",
           WEIGHTS={"velocity": 0.35, "freshness": 0.25, "relevance": 0.20,
                    "volume": 0.15, "competition": 0.05},
@@ -136,9 +137,19 @@ class TestMainDiscordFailureIsNonFatal:
         )
         mod.publish_pages.build_site = MagicMock()
 
-        # Patch env and subprocess so git calls are no-ops
+        # Patch env and subprocess so git calls are no-ops.
+        # subprocess.run returncode=1 is intentional here:
+        #   - `git add` → returncode=0 (success)
+        #   - `git diff --cached --quiet` → returncode=1 means there ARE staged changes
+        #   - subsequent git commit/push → returncode=0 (success)
+        # We use a side_effect list to handle each call in order.
         monkeypatch.setenv("DISCORD_WEBHOOK_URL", "https://discord.example/webhook")
-        with patch("subprocess.run") as mock_run:
-            mock_run.return_value = MagicMock(returncode=1)  # simulate staged changes
+        git_results = [
+            MagicMock(returncode=0),  # git add
+            MagicMock(returncode=1),  # git diff --cached --quiet (1 = changes staged)
+            MagicMock(returncode=0),  # git commit
+            MagicMock(returncode=0),  # git push
+        ]
+        with patch("subprocess.run", side_effect=git_results):
             # Should NOT raise SystemExit
             mod.main()  # raises if exit(1) is called
